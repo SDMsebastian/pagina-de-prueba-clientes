@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palacio Royal — Salón de eventos en Lucerna</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegante, festivo, cálido. IDEA: una invitación de boda impresa en marfil y dorado.
+   PICTURE: la pareja en el salón. COLOUR: marfil, dorado, vino. TYPE: Playfair + Jost. LAYOUT: bandas completas. */
+:root{--bg:#FFFCF6;--ink:#231C18;--soft:#6B5E55;--gold:#A9824A;--gold2:#E7D3AE;--wine:#5B1F2B;--line:#EADFCC}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:var(--gold);color:#fff}
+.ghost{border-color:var(--gold);color:var(--wine)}
+.kick{font-size:14px;color:var(--gold);font-weight:600;margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div style="background:var(--wine);color:#fff;text-align:center;font-size:13px;padding:9px 16px">Vista previa · Propuesta de SDM Web Studio para Palacio Royal</div>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:rgba(255,252,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font:600 22px 'Playfair Display',serif;color:var(--wine)}
+.menu{display:flex;gap:26px;flex-wrap:wrap;font-size:15px}
+.menu a{text-decoration:none;color:var(--soft)}.menu a:hover{color:var(--wine)}
+@media(max-width:760px){.menu{display:none}}
+</style>
+<header class="nav"><div class="wrap">
+<a class="logo" href="#inicio">
+<svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M2 20 L4 6 L10 13 L15 3 L20 13 L26 6 L28 20 Z" fill="none" stroke="#A9824A" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 22h24" stroke="#A9824A" stroke-width="1.8"/></svg>
+<b>Palacio Royal</b></a>
+<nav class="menu"><a href="#eventos">Eventos</a><a href="#galeria">Galería</a><a href="#reservar">Cómo reservar</a><a href="#contacto">Contacto</a></nav>
+<a class="btn gold" href="#cotiza">Cotizar mi evento</a>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.hero h1{font-size:clamp(40px,5.4vw,66px);color:var(--wine)}
+.hero p.lead{font-size:18px;color:var(--soft);max-width:520px;margin:22px 0 32px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.photo{position:relative;aspect-ratio:1/1;border-radius:220px 220px 24px 24px;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 60px -30px rgba(91,31,43,.45)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:-18px;bottom:28px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:0 12px 30px -12px rgba(0,0,0,.2)}
+.badge strong{display:block;font:600 26px 'Playfair Display',serif;color:var(--wine)}
+.badge span{font-size:13px;color:var(--soft)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.badge{left:12px}}
+</style>
+<section id="inicio" class="wrap hero">
+<div>
+<p class="kick">Salón de eventos · Lucerna, Santo Domingo Este</p>
+<h1>Tu boda o tus quince, celebrados como en un palacio</h1>
+<p class="lead">Decoración de ensueño, montajes a tu medida y un equipo pendiente de cada detalle para que tú solo disfrutes tu gran día.</p>
+<div class="cta"><a class="btn gold" href="#cotiza">Cotizar mi fecha</a><a class="btn ghost" href="#galeria">Ver eventos reales</a></div>
+</div>
+<div style="position:relative">
+<div class="photo"><img src="img/hero.jpg" alt="Pareja de novios en el salón decorado de Palacio Royal"></div>
+<div class="badge"><strong>35K</strong><span>personas siguen<br>a Palacio Royal</span></div>
+</div>
+</section>
+
+<style>
+.strip{background:var(--wine);color:#fff}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px;padding-block:20px;font-size:15px}
+.strip span::before{content:"♛";color:var(--gold2);margin-right:10px}
+</style>
+<div class="strip"><div class="wrap"><span>Bodas</span><span>Quince años</span><span>Cumpleaños</span><span>Montaje y decoración</span><span>Calle 1E #27, Lucerna</span></div></div>
+
+<style>
+.sec{padding-block:clamp(56px,8vw,96px)}
+.sec h2{font-size:clamp(32px,4vw,46px);color:var(--wine)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card div{padding:22px 24px 26px}
+.card h3{font-size:24px;margin-bottom:8px;color:var(--wine)}
+.card p{margin:0;color:var(--soft)}
+</style>
+<section id="eventos" class="wrap sec">
+<p class="kick">Nuestros eventos</p>
+<h2>Un salón para los momentos que se recuerdan toda la vida</h2>
+<div class="cards">
+<article class="card"><img src="img/altar.jpg" alt="Altar con cortinas blancas y flores"><div><h3>Bodas</h3><p>Ceremonia y recepción en el mismo lugar, con altar, arreglos florales y montaje a tu estilo.</p></div></article>
+<article class="card"><img src="img/love.jpg" alt="Letras LOVE iluminadas y alfombra verde"><div><h3>Quince años</h3><p>Trono, letras gigantes, temática y colores a tu elección para una noche inolvidable.</p></div></article>
+<article class="card"><img src="img/amor.jpg" alt="Letras AMOR iluminadas en el salón"><div><h3>Celebraciones</h3><p>Cumpleaños, aniversarios, bautizos y reuniones familiares con la misma elegancia.</p></div></article>
+</div>
+</section>
+
+<style>
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:220px;gap:12px;margin-top:36px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
+.gal .big{grid-row:span 2}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.gal .big{grid-column:span 2}}
+</style>
+<section id="galeria" style="background:#F7EFE3"><div class="wrap sec">
+<p class="kick">Galería</p>
+<h2>Eventos reales en Palacio Royal</h2>
+<div class="gal">
+<img class="big" src="img/hero.jpg" alt="Novios frente al arco de flores">
+<img src="img/altar.jpg" alt="Novios en el altar">
+<img src="img/amor.jpg" alt="Novios brindando junto a las letras AMOR">
+<img src="img/love.jpg" alt="Novios junto a las letras LOVE">
+<img src="img/altar.jpg" alt="Decoración de altar con flores blancas" style="object-position:right">
+</div>
+<p style="margin:22px 0 0;color:var(--soft)">Más de 4,500 publicaciones de eventos en <a href="https://www.instagram.com/palacio.royal/" style="color:var(--wine);font-weight:600">@palacio.royal</a></p>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:40px;counter-reset:s}
+.step{border-top:2px solid var(--gold);padding-top:20px}
+.step h3{font-size:22px;margin-bottom:8px}
+.step h3::before{counter-increment:s;content:counter(s) ". ";color:var(--gold)}
+.step p{margin:0;color:var(--soft)}
+</style>
+<section id="reservar" class="wrap sec">
+<p class="kick">Cómo reservar</p>
+<h2>De la idea al gran día, en cuatro pasos</h2>
+<div class="steps">
+<div class="step"><h3>Consulta tu fecha</h3><p>Escríbenos y te confirmamos si tu fecha está disponible.</p></div>
+<div class="step"><h3>Visita el salón</h3><p>Ven a Lucerna, conoce el espacio y mira montajes reales.</p></div>
+<div class="step"><h3>Diseña tu evento</h3><p>Elige decoración, colores, temática y paquete.</p></div>
+<div class="step"><h3>Celebra</h3><p>Nosotros montamos todo; tú solo llegas a disfrutar.</p></div>
+</div>
+</section>
+
+<style>
+.quote{background:var(--wine);color:#fff}
+.quote .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,5vw,64px);padding-block:clamp(56px,8vw,96px)}
+.quote h2{color:#fff;font-size:clamp(32px,4vw,46px)}
+.quote p{color:#EBDCDF}
+form{background:#fff;color:var(--ink);border-radius:22px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border:1px solid #D9CBB6;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.full{grid-column:1/-1}
+form button{grid-column:1/-1;min-height:52px;border:0;border-radius:999px;background:var(--gold);color:#fff;font:600 16px Jost,sans-serif;cursor:pointer}
+@media(max-width:820px){.quote .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+</style>
+<section id="cotiza" class="quote"><div class="wrap">
+<div>
+<p class="kick" style="color:var(--gold2)">Cotiza tu evento</p>
+<h2>Cuéntanos tu fecha y te enviamos tu cotización</h2>
+<p style="margin-top:18px;font-size:17px">Al enviar, se abre WhatsApp con tu solicitud ya escrita para el equipo de Palacio Royal.</p>
+</div>
+<form id="f">
+<label>Tipo de evento<select id="tipo"><option>Boda</option><option>Quince años</option><option>Cumpleaños</option><option>Otro</option></select></label>
+<label>Fecha deseada<input id="fecha" type="date"></label>
+<label>Invitados<input id="inv" type="number" min="1" placeholder="150"></label>
+<label>Tu nombre<input id="nom" type="text" placeholder="Nombre y apellido"></label>
+<label class="full">Algo más que debamos saber<input id="nota" type="text" placeholder="Colores, temática, horario..."></label>
+<button type="submit">Enviar por WhatsApp</button>
+</form>
+</div></section>
+
+<style>
+footer{padding-block:56px 32px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.fgrid h3{font-size:20px;color:var(--wine);margin-bottom:10px}
+.fgrid p{margin:0;color:var(--soft);line-height:1.9}
+.fgrid a{color:var(--wine);font-weight:600;text-decoration:none}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:20px;font-size:13px;color:var(--soft)}
+</style>
+<footer id="contacto" class="wrap">
+<div class="fgrid">
+<div><h3>Palacio Royal</h3><p>Salón de eventos para bodas, quince años y celebraciones en Santo Domingo Este.</p></div>
+<div><h3>Visítanos</h3><p>Calle 1E, No. 27<br>Lucerna, Santo Domingo Este<br><a href="https://www.google.com/maps/search/?api=1&query=Palacio+Royal+Calle+1E+27+Lucerna+Santo+Domingo">Ver en el mapa →</a></p></div>
+<div><h3>Contacto</h3><p>WhatsApp: <a href="https://wa.me/18296164777">829-616-4777</a><br>Oficina: 809-334-1262<br><a href="https://www.instagram.com/palacio.royal/">@palacio.royal</a></p></div>
+</div>
+<div class="legal"><span>© 2026 Palacio Royal</span><span>Diseño y desarrollo: SDM Web Studio</span></div>
+</footer>
+
+<script>
+{
+const f=document.getElementById('f');
+f.addEventListener('submit',e=>{
+e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+const msg=`Hola Palacio Royal, quiero cotizar un evento.\nTipo: ${v('tipo')}\nFecha: ${v('fecha')||'por definir'}\nInvitados: ${v('inv')||'por definir'}\nNombre: ${v('nom')||'-'}\n${v('nota')?'Detalles: '+v('nota'):''}`;
+location.href='https://wa.me/18296164777?text='+encodeURIComponent(msg);
+});
+}
+</script>
+</body>
+</html>
