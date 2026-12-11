@@ -4,3 +4,4 @@ Maquetas de páginas web para clientes potenciales.
 
 - CDG Servicios Múltiples: https://sdmsebastian.github.io/pagina-de-prueba-clientes/cdg-servicios/
 - Allys Cleaning: https://sdmsebastian.github.io/pagina-de-prueba-clientes/allys-cleaning/
+- Servimantx Dominicana: https://sdmsebastian.github.io/pagina-de-prueba-clientes/servimantx/
