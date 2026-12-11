@@ -2,4 +2,4 @@
 
 Maquetas de páginas web para clientes potenciales.
 
-- Palacio Royal: https://sdmsebastian.github.io/pagina-de-prueba-clientes/palacio-royal/
+- CDG Servicios Múltiples: https://sdmsebastian.github.io/pagina-de-prueba-clientes/cdg-servicios/
