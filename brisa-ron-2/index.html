@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brisa &amp; Ron — Barra móvil de cócteles para eventos</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Versión 2. Idea: un póster tropical de atardecer. La portada es el sol poniéndose entre palmeras;
+   la pieza principal es una copa que se llena con los colores de los cócteles que eliges. */
+:root{
+  --plum:#3A1230;     /* el cielo que oscurece */
+  --wine:#6B1D3A;
+  --coral:#FF5E3A;    /* el naranja de su marca */
+  --mango:#FFB23F;
+  --sand:#FFE9C7;
+  --palm:#170B08;     /* silueta de palma, ron */
+  --lime:#B9DA4A;
+  --ink:#2A0F1E;
+  --soft:#7B5566;
+  --paper:#FFF7EC;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1;text-wrap:balance}
+.disp{font-family:Shrikhand,Georgia,serif;font-weight:400;letter-spacing:.2px}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1220px;margin:0 auto;padding:0 max(5vw,20px)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font:800 16px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 10px 0 -2px #B83A1E}
+.btn-coral:active{transform:translateY(4px);box-shadow:0 4px 0 -2px #B83A1E}
+.btn-sand{background:var(--sand);color:var(--ink);box-shadow:0 10px 0 -2px #D9B98C}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<p style="margin:0;background:var(--palm);color:#E9CDBE;text-align:center;font-size:13px;padding:8px 16px">Vista previa, versión 2 de la propuesta de SDM Web Studio para Brisa &amp; Ron</p>
+
+<!-- ============ PORTADA: el atardecer ============ -->
+<style>
+.hero{position:relative;min-height:min(900px,100svh);overflow:hidden;color:#fff;isolation:isolate;
+  background:linear-gradient(180deg,#2B0F2E 0 14%,#4A1638 14% 26%,#7A1F3F 26% 38%,#B8323C 38% 50%,#F0583A 50% 60%,#FF8A3D 60% 100%)}
+.nav{position:relative;z-index:5}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font:400 30px/1 Shrikhand,serif;color:#fff}
+.nav nav{display:flex;gap:28px;font-weight:600;font-size:15px}
+.nav nav a{text-decoration:none;color:#FBDCD0}
+.nav nav a:hover{color:#fff}
+@media(max-width:860px){.nav nav{display:none}}
+
+.sun{position:absolute;left:50%;top:44%;width:min(62vw,560px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;z-index:-2;
+  background:linear-gradient(180deg,#FFE27A 0%,#FFB23F 45%,#FF6A3A 100%);
+  -webkit-mask:linear-gradient(#000 0 52%,transparent 52% 56%,#000 56% 64%,transparent 64% 69%,#000 69% 75%,transparent 75% 81%,#000 81% 85%,transparent 85% 92%,#000 92%);
+          mask:linear-gradient(#000 0 52%,transparent 52% 56%,#000 56% 64%,transparent 64% 69%,#000 69% 75%,transparent 75% 81%,#000 81% 85%,transparent 85% 92%,#000 92%);
+  animation:sunset 2.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sunset{from{top:18%;filter:brightness(1.15)}to{top:44%}}
+.sea{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:-1;background:var(--plum);overflow:hidden}
+.sea::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 22px,rgba(255,138,61,.35) 22px 24px,transparent 24px 44px);
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 30% 70%,transparent);mask:linear-gradient(90deg,transparent 0,#000 30% 70%,transparent)}
+.wave{position:absolute;left:-50%;width:200%;height:40px;top:-20px}
+.wave path{fill:var(--plum)}
+.wave.w1{animation:wv 14s linear infinite}
+.palm{position:absolute;bottom:20%;z-index:0;fill:var(--palm);pointer-events:none}
+.palm.l{left:-4%;width:min(42vw,440px);transform-origin:20% 100%;animation:sway 7s ease-in-out infinite alternate}
+.palm.r{right:-6%;width:min(34vw,360px);transform-origin:80% 100%;animation:sway 8s ease-in-out -2s infinite alternate-reverse}
+@keyframes sway{from{rotate:-1.5deg}to{rotate:1.8deg}}
+@keyframes wv{to{transform:translateX(25%)}}
+
+.hero-copy{position:relative;z-index:3;text-align:center;padding:clamp(40px,7vh,90px) 20px 0;max-width:980px;margin:0 auto}
+.hero h1{font-size:clamp(58px,10.5vw,150px);line-height:.92;color:#fff;text-shadow:0 6px 0 rgba(58,18,48,.55)}
+.hero h1 span{display:block;opacity:0;transform:translateY(40px);animation:in .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2){animation-delay:.15s}
+@keyframes in{to{opacity:1;transform:none}}
+.hero .tag{font-size:clamp(18px,2vw,22px);font-weight:600;color:#FFE9C7;margin:22px auto 0;max-width:36ch;opacity:0;animation:in .8s ease .6s forwards}
+.hero .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px;opacity:0;animation:in .8s ease .8s forwards}
+.badge{position:absolute;z-index:4;right:max(5vw,20px);bottom:9%;width:150px;height:150px;display:grid;place-items:center;text-align:center;border-radius:50%;background:var(--lime);color:var(--ink);font:800 14px/1.15 Figtree,sans-serif;rotate:-10deg;animation:spin 24s linear infinite}
+.badge b{display:block;font:400 30px/1 Shrikhand,serif}
+@keyframes spin{to{rotate:350deg}}
+.badge-in{display:grid;place-items:center;animation:spin 24s linear infinite reverse}
+@media(max-width:700px){.badge{width:112px;height:112px;font-size:12px;bottom:4%}.badge b{font-size:22px}}
+</style>
+<header class="hero" id="inicio">
+<div class="nav"><div class="wrap">
+<a class="brand" href="#inicio" aria-label="Brisa & Ron, inicio">
+<svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="25" r="15" fill="#FFB23F"/><rect x="4" y="28" width="34" height="2.5" fill="#F0583A"/><rect x="4" y="33" width="34" height="2.5" fill="#F0583A"/><path d="M20 38c0-9 1-15 4-21" stroke="#170B08" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M24 17c-3-5-11-6-16-3 5 0 10 1 14 5M24 17c1-6 7-9 13-8-5 1-8 4-11 9M24 17c5-2 12-1 15 4-5-1-10-1-13 1" fill="#170B08" stroke="#170B08" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<b>Brisa &amp; Ron</b></a>
+<nav><a href="#copa">Arma tu combo</a><a href="#fotos">Fotos</a><a href="#como">Cómo funciona</a><a href="#reserva">Reservar</a></nav>
+<a class="btn btn-sand" href="https://wa.me/18493947318" style="min-height:44px;padding:0 20px;font-size:15px;box-shadow:none">WhatsApp</a>
+</div></div>
+
+<div class="sun" aria-hidden="true"></div>
+
+<div class="hero-copy">
+<h1 class="disp"><span>La barra</span><span>llega a tu fiesta</span></h1>
+<p class="tag">Donde la brisa trae recuerdos y el ron los cuenta. Barra móvil, bartender y cócteles al momento, en todo el país.</p>
+<div class="cta"><a class="btn btn-coral" href="#copa">Arma tu combo</a><a class="btn btn-sand" href="#fotos">Ver eventos reales</a></div>
+</div>
+
+<svg class="palm l" viewBox="0 0 400 520" aria-hidden="true"><path d="M178 520c6-120 10-230 40-330l14 4c-26 98-30 206-34 326z"/><path d="M226 186c-40-60-120-80-200-50 70-6 130 14 180 64zM226 186c-70-20-150 10-200 80 60-40 130-60 196-60zM226 186c10-70 70-130 160-140-70 30-120 80-146 150zM226 186c60-40 140-40 174 0-60-14-120-6-168 22zM226 186c30 40 40 110 10 180 4-60-4-120-30-170zM226 186c-30-60-30-130 10-180-12 60-4 120 24 170z"/></svg>
+<svg class="palm r" viewBox="0 0 400 520" aria-hidden="true"><path d="M222 520c-6-120-10-230-40-330l-14 4c26 98 30 206 34 326z"/><path d="M174 186c40-60 120-80 200-50-70-6-130 14-180 64zM174 186c70-20 150 10 200 80-60-40-130-60-196-60zM174 186c-10-70-70-130-160-140 70 30 120 80 146 150zM174 186c-60-40-140-40-174 0 60-14 120-6 168 22zM174 186c-30 40-40 110-10 180-4-60 4-120 30-170z"/></svg>
+
+<div class="sea" aria-hidden="true">
+<svg class="wave w1" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20 Q 50 0 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20 V40 H0z"/></svg>
+</div>
+
+<div class="badge" aria-hidden="true"><div class="badge-in"><span><b>90</b>tragos en<br>2 horas</span></div></div>
+</header>
+
+<!-- ============ CINTA DE CÓCTELES ============ -->
+<style>
+.ticker{background:var(--palm);color:var(--sand);overflow:hidden;padding:16px 0;border-block:4px solid var(--coral)}
+.ticker .row{display:flex;gap:42px;width:max-content;animation:tick 38s linear infinite;font:400 26px/1 Shrikhand,serif;white-space:nowrap}
+.ticker .row span{display:flex;align-items:center;gap:42px}
+.ticker .row span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--coral)}
+@keyframes tick{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-label="Cócteles del menú: mojito de limón, mojito de chinola, mojito de fresa, cuba libre, ron con limón, tequila sunrise, blue lagoon, margarita, gin tonic y sangría tropical">
+<div class="row" aria-hidden="true" id="tick"></div>
+</div>
+
+<!-- ============ LA COPA ============ -->
+<style>
+.copa{background:var(--paper);padding-block:clamp(70px,10vw,130px)}
+.copa-head{text-align:center;max-width:760px;margin:0 auto clamp(36px,5vw,60px)}
+.copa-head h2{font-size:clamp(44px,6.5vw,86px);color:var(--wine)}
+.copa-head p{color:var(--soft);font-size:18px;margin:18px auto 0;max-width:52ch}
+.bar{display:grid;grid-template-columns:1fr minmax(260px,340px) 1fr;gap:clamp(20px,3vw,44px);align-items:start}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:18px;background:#fff;cursor:pointer;box-shadow:0 1px 0 #F0DCC8,0 8px 20px -14px rgba(58,18,48,.35);transition:transform .2s,box-shadow .2s,background .2s}
+.list button:hover{transform:translateY(-2px)}
+.list button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.list .sw{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12);display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.list .nm{flex:1;font-weight:700;font-size:17px;line-height:1.25}
+.list .nm small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
+.list button[aria-pressed=true]{background:var(--ink);color:#fff}
+.list button[aria-pressed=true] small{color:#E1C5D1}
+.list button[aria-pressed=true] .sw{transform:scale(1.15)}
+.list button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+.glass-wrap{position:sticky;top:24px;text-align:center}
+.glass{width:100%;max-width:300px;margin:0 auto;display:block;overflow:visible}
+.layer{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s cubic-bezier(.3,.8,.2,1)}
+.layer.on{transform:scaleY(1)}
+.foam{transition:transform .9s cubic-bezier(.3,.8,.2,1)}
+.topwave{animation:wobble 3.5s ease-in-out infinite alternate}
+@keyframes wobble{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+.ice{animation:bob 4s ease-in-out infinite alternate}
+.ice+.ice{animation-delay:-1.5s}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.garnish{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0) rotate(-40deg);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.garnish.on{transform:scale(1) rotate(0)}
+.straw{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(40px);opacity:0;transition:transform .7s ease .2s,opacity .5s ease .2s}
+.straw.on{transform:none;opacity:1}
+.smoke{position:absolute;left:50%;top:6%;width:80%;height:46%;translate:-50% 0;pointer-events:none;opacity:0;transition:opacity .8s}
+.smoke.on{opacity:1}
+.smoke i{position:absolute;bottom:0;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 65%);filter:blur(6px);animation:rise 3.6s ease-in infinite}
+.smoke i:nth-child(1){left:6%}.smoke i:nth-child(2){left:30%;animation-delay:-1.2s}.smoke i:nth-child(3){left:52%;animation-delay:-2.4s}
+@keyframes rise{0%{transform:translateY(40%) scale(.5);opacity:0}25%{opacity:.9}100%{transform:translateY(-90%) scale(1.4);opacity:0}}
+.glass-cap{font:400 22px/1.2 Shrikhand,serif;color:var(--wine);margin:10px 0 0;min-height:1.2em}
+
+.ticket{background:var(--plum);color:#fff;border-radius:28px;padding:clamp(22px,2.6vw,30px);position:relative}
+.ticket::before{content:"";position:absolute;left:24px;right:24px;top:-10px;height:20px;background:radial-gradient(circle at 10px 10px,var(--paper) 9px,transparent 10px) 0 0/28px 20px repeat-x}
+.ticket h3{font:400 30px/1 Shrikhand,serif;color:var(--mango)}
+.ticket .inc{margin:10px 0 18px;color:#E1C5D1;font-size:15px}
+.slots{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.slots li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.08);font-weight:600}
+.slots li i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.slots li span{flex:1}
+.slots li em{font-style:normal;color:var(--mango);white-space:nowrap}
+.slots li.empty{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);color:#B996A8;font-weight:500}
+.slots li.new{animation:pour .5s ease}
+@keyframes pour{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.cryo{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:rgba(255,255,255,.08);cursor:pointer;font-size:14px;line-height:1.4;margin-bottom:14px}
+.cryo input{width:22px;height:22px;accent-color:var(--coral);flex:none}
+.cryo b{display:block;font-size:16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.fields label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#E1C5D1}
+.fields input{font:inherit;font-size:16px;min-height:46px;padding:0 12px;border-radius:10px;border:1.5px solid rgba(255,255,255,.2);background:rgba(0,0,0,.2);color:#fff;color-scheme:dark}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px dashed rgba(255,255,255,.25);padding-top:16px;margin-bottom:16px}
+.sum span{color:#E1C5D1}
+.sum strong{font:400 38px/1 Shrikhand,serif;white-space:nowrap;display:inline-block;transform-origin:right}
+.sum strong.bump{animation:bump .5s ease}
+@keyframes bump{40%{transform:scale(1.08);color:var(--mango)}}
+.ticket .btn{width:100%}
+.ticket .msg{min-height:20px;margin:10px 0 0;font-size:14px;color:var(--lime)}
+@media(max-width:1000px){.bar{grid-template-columns:1fr 1fr}.glass-wrap{grid-column:1/-1;grid-row:1;position:static}.glass{max-width:220px}}
+@media(max-width:640px){.bar{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}
+</style>
+<section class="copa" id="copa"><div class="wrap">
+<div class="copa-head">
+<h2 class="disp">Llena tu copa</h2>
+<p>Elige tres cócteles del menú para tu Crazy Combo. Preparamos 30 tragos de cada uno y los servimos durante 2 horas o hasta agotar existencia.</p>
+</div>
+<div class="bar">
+<ul class="list" id="listA"></ul>
+<div class="glass-wrap">
+<div style="position:relative">
+<svg class="glass" viewBox="0 0 220 360" role="img" aria-label="Copa que se llena con los cócteles elegidos" id="glass">
+<defs>
+<clipPath id="inside"><path d="M42 52 L178 52 L166 322 Q165 334 152 334 L68 334 Q55 334 54 322 Z"/></clipPath>
+<linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
+</defs>
+<g clip-path="url(#inside)">
+<rect x="30" y="40" width="160" height="300" fill="#FFF3E3"/>
+<rect class="layer" id="L0" x="30" y="248" width="160" height="92"/>
+<rect class="layer" id="L1" x="30" y="158" width="160" height="92"/>
+<g class="layer" id="L2"><rect x="30" y="72" width="160" height="88"/><path class="topwave" d="M10 76 Q 35 64 60 76 T 110 76 T 160 76 T 210 76 V90 H10Z" fill="rgba(255,255,255,.35)"/></g>
+<g class="ice"><rect x="70" y="120" width="44" height="40" rx="9" fill="rgba(255,255,255,.55)" stroke="rgba(255,255,255,.9)" stroke-width="2" transform="rotate(-12 92 140)"/></g>
+<g class="ice"><rect x="110" y="150" width="40" height="38" rx="9" fill="rgba(255,255,255,.45)" stroke="rgba(255,255,255,.85)" stroke-width="2" transform="rotate(14 130 169)"/></g>
+<rect x="30" y="40" width="160" height="300" fill="url(#shine)"/>
+</g>
+<g class="straw" id="straw"><rect x="132" y="0" width="12" height="230" rx="6" fill="#FF5E3A" stroke="#2A0F1E" stroke-width="3" transform="rotate(12 138 230)"/></g>
+<path d="M42 52 L178 52 L166 322 Q165 334 152 334 L68 334 Q55 334 54 322 Z" fill="none" stroke="#2A0F1E" stroke-width="5" stroke-linejoin="round"/>
+<rect x="46" y="334" width="128" height="14" rx="5" fill="#2A0F1E"/>
+<g class="garnish" id="garnish"><circle cx="60" cy="52" r="28" fill="#B9DA4A" stroke="#2A0F1E" stroke-width="4"/><circle cx="60" cy="52" r="20" fill="#E4F2A6"/><path d="M60 32v40M40 52h40M46 38l28 28M74 38L46 66" stroke="#B9DA4A" stroke-width="3"/></g>
+</svg>
+<div class="smoke" id="smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+</div>
+<p class="glass-cap" id="cap">Tu copa está vacía</p>
+</div>
+<div>
+<ul class="list" id="listB"></ul>
+</div>
+</div>
+
+<div class="ticket" style="max-width:620px;margin:clamp(36px,5vw,56px) auto 0" aria-live="polite">
+<h3>Tu Crazy Combo</h3>
+<p class="inc">Incluye barra móvil, bartender, un camarero, preparación y servicio, y vasos.</p>
+<ul class="slots" id="slots"></ul>
+<label class="cryo"><input type="checkbox" id="cryo"><span><b>Experiencia criogénica</b>Humo de nitrógeno líquido en cada trago, RD$3,500 adicionales.</span></label>
+<div class="fields">
+<label>Fecha del evento<input type="date" id="fecha"></label>
+<label>Ciudad o sector<input type="text" id="lugar" placeholder="Ej. Santiago"></label>
+</div>
+<div class="sum"><span>Total</span><strong id="total">RD$18,000</strong></div>
+<button class="btn btn-coral" id="send" type="button">Reservar por WhatsApp</button>
+<p class="msg" id="msg"></p>
+</div>
+</div></section>
+
+<!-- ============ FOTOS ============ -->
+<style>
+.fotos{background:var(--wine);color:#fff;padding-block:clamp(70px,10vw,120px);overflow:hidden}
+.fotos-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:40px}
+.fotos h2{font-size:clamp(42px,6vw,76px);color:var(--sand)}
+.fotos-head p{margin:0;color:#F3C9D3;max-width:36ch}
+.prints{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(5vw,20px) 40px;scrollbar-width:thin}
+.print{flex:none;width:min(300px,72vw);background:#fff;color:var(--ink);padding:12px 12px 18px;border-radius:6px;scroll-snap-align:center;box-shadow:0 24px 40px -20px rgba(0,0,0,.6);rotate:var(--r);transition:rotate .3s,transform .3s}
+.print:hover{rotate:0deg;transform:translateY(-6px)}
+.print img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.print figcaption{font:400 20px/1.2 Shrikhand,serif;margin-top:12px;color:var(--wine)}
+.print small{display:block;font:500 14px Figtree,sans-serif;color:var(--soft);margin-top:4px}
+.ctrl{display:flex;gap:10px}
+.ctrl button{width:50px;height:50px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.ctrl button:hover{background:rgba(255,255,255,.12)}
+</style>
+<section class="fotos" id="fotos">
+<div class="wrap fotos-head">
+<div><h2 class="disp">Recién servidos</h2></div>
+<div style="display:flex;align-items:end;gap:24px;flex-wrap:wrap"><p>Fotos reales de eventos de Brisa &amp; Ron. Hay más en <a href="https://www.instagram.com/brisa.ron.rd/" style="color:#fff;font-weight:700">@brisa.ron.rd</a>.</p>
+<div class="ctrl"><button type="button" id="prev" aria-label="Foto anterior">‹</button><button type="button" id="next" aria-label="Foto siguiente">›</button></div></div>
+</div>
+<div class="prints" id="prints" tabindex="0" aria-label="Galería de fotos">
+<figure class="print" style="--r:-3deg;margin:0"><img src="../brisa-ron/img/boda.jpg" alt="Boda al atardecer entre palmeras"><figcaption>Boda al atardecer</figcaption><small>Recepción al aire libre</small></figure>
+<figure class="print" style="--r:2deg;margin:0"><img src="../brisa-ron/img/mesa.jpg" alt="Cócteles con orquídeas y fresas"><figcaption>Bienvenida con flores</figcaption><small>Cócteles decorados con orquídeas</small></figure>
+<figure class="print" style="--r:-1.5deg;margin:0"><img src="../brisa-ron/img/tragos.jpg" alt="Cuba libre y ron con limón"><figcaption>Los clásicos</figcaption><small>Cuba libre y ron con limón</small></figure>
+<figure class="print" style="--r:2.5deg;margin:0"><img src="../brisa-ron/img/sunrise.jpg" alt="Tequila sunrise con cereza"><figcaption>Tequila sunrise</figcaption><small>Naranja, granadina y cereza</small></figure>
+<figure class="print" style="--r:-2deg;margin:0"><img src="../brisa-ron/img/barra.jpg" alt="Cócteles con el logo de Brisa & Ron en la barra"><figcaption>Listos en la barra</figcaption><small>Vasos con nuestra marca</small></figure>
+</div>
+</section>
+
+<!-- ============ CÓMO FUNCIONA ============ -->
+<style>
+.como{padding-block:clamp(70px,10vw,120px)}
+.como h2{font-size:clamp(42px,6vw,76px);color:var(--wine);max-width:12ch}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;counter-reset:s}
+.step{position:relative;padding:28px 24px 26px;border-radius:26px;background:var(--bg);color:var(--fg)}
+.step::before{counter-increment:s;content:counter(s);display:block;font:400 64px/1 Shrikhand,serif;opacity:.9;margin-bottom:10px}
+.step h3{font:800 21px/1.2 Figtree,sans-serif;margin-bottom:8px}
+.step p{margin:0;font-size:15px;opacity:.9}
+.events{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
+.events span{padding:12px 20px;border-radius:999px;border:2px solid var(--ink);font-weight:700}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="como" id="como"><div class="wrap">
+<h2 class="disp">Así de fácil se brinda</h2>
+<div class="steps">
+<div class="step" style="--bg:var(--coral);--fg:#fff"><h3>Arma tu combo</h3><p>Elige tus tres cócteles aquí arriba o escríbenos por WhatsApp.</p></div>
+<div class="step" style="--bg:var(--mango);--fg:var(--ink)"><h3>Aparta tu fecha</h3><p>Confirmamos disponibilidad y dejamos tu evento reservado.</p></div>
+<div class="step" style="--bg:var(--lime);--fg:var(--ink)"><h3>Montamos la barra</h3><p>Llegamos antes con la barra, el bartender y todo listo.</p></div>
+<div class="step" style="--bg:var(--plum);--fg:#fff"><h3>Brindan tus invitados</h3><p>Cócteles preparados al momento durante 2 horas.</p></div>
+</div>
+<div class="events" aria-label="Tipos de eventos"><span>Bodas</span><span>Cumpleaños</span><span>Graduaciones</span><span>Fiestas privadas</span><span>Eventos de empresa</span><span>En todo el país</span></div>
+</div></section>
+
+<!-- ============ CIERRE ============ -->
+<style>
+.close{position:relative;overflow:hidden;background:var(--coral);color:#fff;text-align:center;padding:clamp(80px,12vw,150px) 20px clamp(40px,6vw,70px);isolation:isolate}
+.close::before{content:"";position:absolute;left:50%;bottom:-38vw;width:76vw;max-width:900px;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:var(--mango);z-index:-1;
+  -webkit-mask:linear-gradient(#000 0 40%,transparent 40% 44%,#000 44% 52%,transparent 52% 56%,#000 56%);mask:linear-gradient(#000 0 40%,transparent 40% 44%,#000 44% 52%,transparent 52% 56%,#000 56%)}
+.close h2{font-size:clamp(46px,7.5vw,104px);text-shadow:0 5px 0 rgba(107,29,58,.45)}
+.close p{font-size:19px;max-width:44ch;margin:20px auto 32px;color:#FFF1E0}
+.close .info{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;margin-top:60px;font-weight:600}
+.close .info a{color:#fff}
+.legal{background:var(--palm);color:#C9A9B5;font-size:14px}
+.legal .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:18px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:20;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(0,0,0,.45)}
+</style>
+<section class="close" id="reserva">
+<h2 class="disp">Tu evento merece brindar con Brisa &amp; Ron</h2>
+<p>Las fechas de diciembre se llenan rápido. Escríbenos y aparta la tuya.</p>
+<a class="btn btn-sand" href="https://wa.me/18493947318?text=Hola%20Brisa%20%26%20Ron%2C%20quiero%20cotizar%20para%20mi%20evento">Escribir por WhatsApp</a>
+<div class="info"><span>WhatsApp: <a href="https://wa.me/18493947318">849-394-7318</a></span><span>Instagram: <a href="https://www.instagram.com/brisa.ron.rd/">@brisa.ron.rd</a></span><span>Servicio en todo el país</span></div>
+</section>
+<div class="legal"><div class="wrap"><span>© 2026 Brisa &amp; Ron</span><span>Diseño y desarrollo: SDM Web Studio</span></div></div>
+<a class="wa" href="https://wa.me/18493947318" aria-label="Escribir por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+{
+const MENU=[
+  ['Mojito de limón','Ron, menta y limón','#9FCB3C'],
+  ['Mojito de chinola','Con chinola fresca','#F5B921'],
+  ['Mojito de fresa','Con fresas naturales','#EE5A7A'],
+  ['Cuba libre','Ron, cola y limón','#5A2614'],
+  ['Ron con limón','El clásico de la casa','#D9952E'],
+  ['Tequila sunrise','Tequila, naranja y granadina','#F2761F'],
+  ['Blue lagoon','Vodka, blue curaçao y limón','#2D9BE0'],
+  ['Margarita clásica','Tequila, triple sec y limón','#D3DE6A'],
+  ['Gin tonic clásico','Ginebra y agua tónica','#9FD3DB'],
+  ['Sangría tropical','Vino y frutas de temporada','#8E1B3A']
+];
+const BASE=18000,CRYO=3500,MAX=3,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'RD$'+n.toLocaleString('en-US');
+$('tick').innerHTML=[0,1].map(()=>MENU.map(d=>`<span>${esc(d[0])}</span>`).join('')).join('');
+const item=(d,i)=>`<li><button type="button" data-i="${i}" aria-pressed="false" style="--c:${d[2]}"><span class="sw"></span><span class="nm">${esc(d[0])}<small>${esc(d[1])}</small></span></button></li>`;
+$('listA').innerHTML=MENU.slice(0,5).map((d,i)=>item(d,i)).join('');
+$('listB').innerHTML=MENU.slice(5).map((d,i)=>item(d,i+5)).join('');
+const btns=[...document.querySelectorAll('.list button')];
+const picked=[];let last=[],shown=BASE;
+function setTotal(v){
+  const t=$('total');if(v===shown){t.textContent=fmt(v);return}
+  const from=shown,t0=performance.now(),dur=reduce?0:550;shown=v;
+  t.classList.remove('bump');void t.offsetWidth;if(!reduce)t.classList.add('bump');
+  const step=n=>{const k=dur?Math.min(1,(n-t0)/dur):1,e=1-Math.pow(1-k,3);t.textContent=fmt(Math.round((from+(v-from)*e)/100)*100);if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+function render(){
+  btns.forEach(b=>{const i=+b.dataset.i,k=picked.indexOf(i);b.setAttribute('aria-pressed',k>-1);b.querySelector('.sw').textContent=k>-1?k+1:'';b.disabled=k<0&&picked.length>=MAX});
+  [0,1,2].forEach(k=>{const el=$('L'+k),rect=el.tagName==='g'?el.querySelector('rect'):el;
+    if(picked[k]!=null){rect.setAttribute('fill',MENU[picked[k]][2]);el.classList.add('on')}else el.classList.remove('on')});
+  const full=picked.length===MAX;
+  $('garnish').classList.toggle('on',full);$('straw').classList.toggle('on',full);
+  $('smoke').classList.toggle('on',$('cryo').checked);
+  $('cap').textContent=picked.length===0?'Tu copa está vacía':full?'¡Salud! Tu combo está listo':`Faltan ${MAX-picked.length} ${MAX-picked.length===1?'cóctel':'cócteles'}`;
+  $('slots').innerHTML=[0,1,2].map(k=>picked[k]!=null?`<li${last[k]!==picked[k]?' class="new"':''} style="--c:${MENU[picked[k]][2]}"><i></i><span>${esc(MENU[picked[k]][0])}</span><em>30 tragos</em></li>`:`<li class="empty"><span>Cóctel ${k+1}</span></li>`).join('');
+  last=picked.slice();
+  setTotal(BASE+($('cryo').checked?CRYO:0));
+}
+document.querySelectorAll('.list').forEach(l=>l.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,k=picked.indexOf(i);if(k>-1)picked.splice(k,1);else if(picked.length<MAX)picked.push(i);$('msg').textContent='';render()}));
+$('cryo').addEventListener('change',render);
+$('send').addEventListener('click',()=>{
+  if(picked.length<MAX){$('msg').textContent=`Te falta elegir ${MAX-picked.length} ${MAX-picked.length===1?'cóctel':'cócteles'} para llenar la copa.`;return}
+  const t='Hola Brisa & Ron, quiero reservar un Crazy Combo:\n'+picked.map(i=>`• 30 × ${MENU[i][0]}`).join('\n')+($('cryo').checked?'\n• Con experiencia criogénica':'')+`\nFecha: ${$('fecha').value||'por definir'}\nLugar: ${$('lugar').value.trim()||'por definir'}\nTotal estimado: ${fmt(BASE+($('cryo').checked?CRYO:0))}`;
+  location.href='https://wa.me/18493947318?text='+encodeURIComponent(t);
+});
+render();
+const pr=$('prints'),go=d=>pr.scrollBy({left:d*(pr.querySelector('.print').offsetWidth+28),behavior:reduce?'auto':'smooth'});
+$('prev').addEventListener('click',()=>go(-1));$('next').addEventListener('click',()=>go(1));
+pr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+}
+</script>
+</body>
+</html>
