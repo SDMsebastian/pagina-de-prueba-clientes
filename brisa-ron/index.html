@@ -33,6 +33,33 @@ img{display:block;max-width:100%}
 .btn-sun:hover{background:#DC5A12}
 .btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
 .btn-ghost:hover{box-shadow:inset 0 0 0 2px #fff}
+/* Animación: una entrada de portada (el sol saliendo), respuestas al elegir cócteles y fotos que aparecen al llegar. */
+.rise .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.rise .ln>span{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.rise .ln:nth-child(2)>span{animation-delay:.12s}.rise .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.fade{opacity:0;transform:translateY(14px);animation:fadeup .8s ease forwards;animation-delay:var(--d,0s)}
+@keyframes fadeup{to{opacity:1;transform:none}}
+.arch img{clip-path:inset(100% 0 0 0 round 999px 999px 14px 14px);animation:sunrise 1.3s cubic-bezier(.3,.7,.2,1) .25s forwards,drift 22s ease-in-out 1.6s infinite alternate}
+@keyframes sunrise{to{clip-path:inset(0 0 0 0 round 999px 999px 14px 14px)}}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.06)}}
+.arch{overflow:visible}
+.arch figcaption{opacity:0;transform:translateX(-16px);animation:slidein .7s ease 1.3s forwards}
+@keyframes slidein{to{opacity:1;transform:none}}
+.mark svg path,.mark svg circle{transform-origin:20px 30px}
+.mark:hover svg{animation:sway 1.2s ease-in-out}
+@keyframes sway{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg)}65%{transform:rotate(4deg)}}
+.drinks button[aria-pressed=true] .dot{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+.slots li.new{animation:pour .45s ease}
+@keyframes pour{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.total strong.bump{animation:bump .45s ease}
+@keyframes bump{40%{color:var(--ambar);transform:scale(1.06)}}
+.total strong{display:inline-block;transform-origin:right center}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal:nth-child(2){transition-delay:.12s}.reveal:nth-child(3){transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){.rise .ln>span,.fade,.arch figcaption{transform:none!important;opacity:1!important}.arch img{clip-path:none!important}.reveal{opacity:1!important;transform:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -79,10 +106,10 @@ img{display:block;max-width:100%}
 </style>
 <section id="inicio" class="hero"><div class="wrap">
 <div>
-<h1>Llevamos la barra a tu evento.</h1>
-<p class="tag">Donde la brisa trae recuerdos y el ron los cuenta.</p>
-<p class="lead">Barra móvil, bartender y cócteles preparados al momento para bodas, cumpleaños, graduaciones y eventos de empresa, en cualquier parte del país.</p>
-<div class="cta"><a class="btn btn-sun" href="#combo">Arma tu combo</a><a class="btn btn-ghost" href="#galeria">Ver eventos</a></div>
+<h1 class="rise"><span class="ln"><span>Llevamos</span></span> <span class="ln"><span>la barra a</span></span> <span class="ln"><span>tu evento.</span></span></h1>
+<p class="tag fade" style="--d:.55s">Donde la brisa trae recuerdos y el ron los cuenta.</p>
+<p class="lead fade" style="--d:.7s">Barra móvil, bartender y cócteles preparados al momento para bodas, cumpleaños, graduaciones y eventos de empresa, en cualquier parte del país.</p>
+<div class="cta fade" style="--d:.85s"><a class="btn btn-sun" href="#combo">Arma tu combo</a><a class="btn btn-ghost" href="#galeria">Ver eventos</a></div>
 </div>
 <figure class="arch" style="margin:0">
 <img src="img/boda.jpg" alt="Boda al atardecer entre palmeras, con servicio de Brisa & Ron">
@@ -203,8 +230,8 @@ img{display:block;max-width:100%}
 </ul>
 </div>
 <div class="duo">
-<img src="img/mesa.jpg" alt="Cócteles con orquídeas y fresas listos para servir">
-<img src="img/barra.jpg" alt="Tres cócteles con el logo de Brisa & Ron sobre la barra">
+<img class="reveal" src="img/mesa.jpg" alt="Cócteles con orquídeas y fresas listos para servir">
+<img class="reveal" src="img/barra.jpg" alt="Tres cócteles con el logo de Brisa & Ron sobre la barra">
 </div>
 </div></section>
 
@@ -224,9 +251,9 @@ img{display:block;max-width:100%}
 <section id="galeria" class="gal"><div class="wrap">
 <div class="gal-head"><h2>Recién servidos</h2><a href="https://www.instagram.com/brisa.ron.rd/">Más en @brisa.ron.rd</a></div>
 <div class="strip">
-<figure><img src="img/tragos.jpg" alt="Cuba libre y cóctel de ron con limón deshidratado"><figcaption>Cuba libre y ron con limón</figcaption></figure>
-<figure><img src="img/sunrise.jpg" alt="Tequila sunrise con cereza y naranja deshidratada"><figcaption>Tequila sunrise</figcaption></figure>
-<figure><img src="img/mesa.jpg" alt="Mesa de cócteles decorada con orquídeas" style="object-position:center 70%"><figcaption>Cócteles decorados con orquídeas</figcaption></figure>
+<figure class="reveal"><img src="img/tragos.jpg" alt="Cuba libre y cóctel de ron con limón deshidratado"><figcaption>Cuba libre y ron con limón</figcaption></figure>
+<figure class="reveal"><img src="img/sunrise.jpg" alt="Tequila sunrise con cereza y naranja deshidratada"><figcaption>Tequila sunrise</figcaption></figure>
+<figure class="reveal"><img src="img/mesa.jpg" alt="Mesa de cócteles decorada con orquídeas" style="object-position:center 70%"><figcaption>Cócteles decorados con orquídeas</figcaption></figure>
 </div>
 </div></section>
 
@@ -261,7 +288,8 @@ const MENU=[
   ['Sangría tropical','Vino y frutas de temporada']
 ];
 const BASE=18000,CRYO=3500,MAX=3;
-const picked=[];
+const picked=[];let lastPicked=[],shown=BASE;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const list=document.getElementById('drinks'),slots=document.getElementById('slots'),hint=document.getElementById('hint');
 const total=document.getElementById('total'),cryo=document.getElementById('cryo'),msg=document.getElementById('msg');
 const fmt=n=>'RD$'+n.toLocaleString('en-US');
@@ -270,10 +298,18 @@ list.innerHTML=MENU.map((d,i)=>`<li><button type="button" data-i="${i}" aria-pre
 const btns=[...list.querySelectorAll('button')];
 function render(){
   btns.forEach(b=>{const i=+b.dataset.i,k=picked.indexOf(i);b.setAttribute('aria-pressed',k>-1);b.querySelector('.dot').textContent=k>-1?k+1:'';b.disabled=k<0&&picked.length>=MAX});
-  slots.innerHTML=[0,1,2].map(k=>picked[k]!=null?`<li><span>${esc(MENU[picked[k]][0])}</span><span>30 tragos</span></li>`:`<li class="empty"><span>Cóctel ${k+1}</span><span></span></li>`).join('');
+  slots.innerHTML=[0,1,2].map(k=>picked[k]!=null?`<li${lastPicked[k]!==picked[k]?' class="new"':''}><span>${esc(MENU[picked[k]][0])}</span><span>30 tragos</span></li>`:`<li class="empty"><span>Cóctel ${k+1}</span><span></span></li>`).join('');
   const left=MAX-picked.length;
   hint.textContent=left?`Elige ${left} ${left===1?'cóctel más':'cócteles más'}.`.replace('Elige 3 cócteles más.','Elige 3 cócteles.'):'Listo: tus 3 cócteles están elegidos. Toca uno para cambiarlo.';
-  total.textContent=fmt(BASE+(cryo.checked?CRYO:0));
+  lastPicked=picked.slice();
+  setTotal(BASE+(cryo.checked?CRYO:0));
+}
+function setTotal(v){
+  if(v===shown){total.textContent=fmt(v);return}
+  const from=shown,t0=performance.now(),dur=reduce?0:500;shown=v;
+  total.classList.remove('bump');void total.offsetWidth;if(!reduce)total.classList.add('bump');
+  const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,3);total.textContent=fmt(Math.round((from+(v-from)*e)/100)*100);if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
 }
 list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,k=picked.indexOf(i);if(k>-1)picked.splice(k,1);else if(picked.length<MAX)picked.push(i);msg.textContent='';render()});
 cryo.addEventListener('change',render);
@@ -284,6 +320,8 @@ document.getElementById('send').addEventListener('click',()=>{
   location.href='https://wa.me/18493947318?text='+encodeURIComponent(t);
 });
 render();
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18}):null;
+document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
 }
 </script>
 </body>
