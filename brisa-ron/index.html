@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brisa &amp; Ron — Barra móvil y mixología para eventos</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Ron añejo + atardecer caribeño. La pieza principal es el menú: el cliente arma su combo como si pidiera en la barra. */
+:root{
+  --ron:#2A140E;      /* caoba, ron añejo */
+  --ron2:#3B1E14;
+  --sunset:#F26A1F;   /* naranja de su marca */
+  --ambar:#E9A23B;
+  --lima:#B8D243;
+  --hielo:#FFFFFF;
+  --humo:#F6EEE7;
+  --tinta:#2A140E;
+  --suave:#7A5A4C;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--hielo);color:var(--tinta);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
+:focus-visible{outline:3px solid var(--lima);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn-sun{background:var(--sunset);color:#fff}
+.btn-sun:hover{background:#DC5A12}
+.btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 2px #fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<p style="margin:0;background:var(--ron2);color:#E8D5CB;text-align:center;font-size:13px;padding:8px 16px">Vista previa de la propuesta de SDM Web Studio para Brisa &amp; Ron</p>
+
+<style>
+.top{position:absolute;left:0;right:0;z-index:4}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.mark span{font:400 28px/1 Gloock,serif;letter-spacing:.3px}
+.mark span b{font-weight:400;color:var(--sunset)}
+.top nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none;color:#F1E3DA}
+.top nav a:hover{color:#fff}
+@media(max-width:820px){.top nav{display:none}}
+</style>
+<header class="top"><div class="wrap">
+<a class="mark" href="#inicio" aria-label="Brisa & Ron, inicio">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+<circle cx="20" cy="26" r="12" fill="#F26A1F"/>
+<path d="M20 30c0-7 1-12 3-17" stroke="#2A140E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M23 13c-3-4-9-5-13-2 4 0 8 1 11 4M23 13c1-5 6-8 11-7-4 1-7 4-9 8M23 13c4-2 10-1 13 3-4-1-8-1-11 1M23 13c-4 0-9 3-10 8 2-3 6-5 10-6" fill="#2A140E" stroke="#2A140E" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="6" y="33" width="28" height="2.5" rx="1.25" fill="#fff"/>
+</svg>
+<span>Brisa <b>&amp;</b> Ron</span></a>
+<nav><a href="#combo">Arma tu combo</a><a href="#eventos">Eventos</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a></nav>
+<a class="btn btn-sun" href="https://wa.me/18493947318" style="min-height:44px;padding:0 20px;font-size:15px">WhatsApp</a>
+</div></header>
+
+<style>
+.hero{background:var(--ron);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,72px);align-items:end;padding-top:clamp(110px,14vw,150px);padding-bottom:clamp(48px,7vw,88px)}
+.hero h1{font-size:clamp(52px,7.6vw,104px);letter-spacing:-1px}
+.hero .tag{font:400 clamp(20px,2vw,24px)/1.4 Gloock,serif;color:var(--ambar);margin:26px 0 0;max-width:30ch}
+.hero p.lead{color:#E8D5CB;max-width:46ch;margin:18px 0 34px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.arch{position:relative;justify-self:end;width:min(100%,430px)}
+.arch img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 14px 14px}
+.arch figcaption{position:absolute;left:-28px;bottom:36px;background:var(--hielo);color:var(--tinta);border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.35;max-width:210px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.arch figcaption strong{display:block;font:400 20px Gloock,serif;color:var(--sunset)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;align-items:start}.arch{justify-self:start;width:min(100%,360px)}.arch figcaption{left:12px}}
+</style>
+<section id="inicio" class="hero"><div class="wrap">
+<div>
+<h1>Llevamos la barra a tu evento.</h1>
+<p class="tag">Donde la brisa trae recuerdos y el ron los cuenta.</p>
+<p class="lead">Barra móvil, bartender y cócteles preparados al momento para bodas, cumpleaños, graduaciones y eventos de empresa, en cualquier parte del país.</p>
+<div class="cta"><a class="btn btn-sun" href="#combo">Arma tu combo</a><a class="btn btn-ghost" href="#galeria">Ver eventos</a></div>
+</div>
+<figure class="arch" style="margin:0">
+<img src="img/boda.jpg" alt="Boda al atardecer entre palmeras, con servicio de Brisa & Ron">
+<figcaption><strong>Bodas al aire libre</strong>Servimos donde sea la fiesta, con o sin salón.</figcaption>
+</figure>
+</div></section>
+
+<style>
+.incl{background:var(--sunset);color:#fff}
+.incl .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 32px;padding-block:22px;font-weight:600}
+.incl span{display:flex;align-items:center;gap:10px}
+.incl svg{flex:none}
+</style>
+<div class="incl" aria-label="Lo que incluye el servicio"><div class="wrap">
+<span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10h18v10H3zM3 10l2-5h14l2 5"/></svg>Barra móvil</span>
+<span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Bartender</span>
+<span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 15h16M6 15a6 6 0 0 1 12 0M12 6v3M3 19h18"/></svg>Camarero</span>
+<span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12l-2 18H8z"/><path d="M7 8h10"/></svg>Vasos incluidos</span>
+<span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Servicio a nivel nacional</span>
+</div></div>
+
+<style>
+.combo{background:var(--humo)}
+.combo .wrap{padding-block:clamp(64px,9vw,112px)}
+.combo-head{display:grid;grid-template-columns:1fr 1fr;gap:24px 60px;align-items:end;margin-bottom:44px}
+.combo-head h2{font-size:clamp(40px,5.4vw,68px)}
+.combo-head p{margin:0;color:var(--suave);max-width:46ch}
+.builder{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,48px);align-items:start}
+.menu{background:var(--hielo);border-radius:28px;padding:clamp(22px,3.5vw,40px)}
+.menu h3{font-size:30px;margin-bottom:4px}
+.menu .hint{margin:0 0 18px;color:var(--suave);font-size:15px}
+.drinks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.drinks li{border-bottom:1px solid #EADBD1}
+.drinks button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:14px 4px;cursor:pointer;font-size:18px;border-radius:10px}
+.drinks button:focus-visible{outline:3px solid var(--sunset);outline-offset:2px}
+.drinks .dot{flex:none;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px #D9C3B6;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;transition:background .15s,box-shadow .15s}
+.drinks .nm{flex:1}
+.drinks .nm small{display:block;font-size:13px;color:var(--suave)}
+.drinks button[aria-pressed=true] .dot{background:var(--sunset);box-shadow:none}
+.drinks button[aria-pressed=true] .nm{font-weight:700}
+.drinks button:disabled{opacity:.4;cursor:not-allowed}
+.ticket{position:sticky;top:20px;background:var(--ron);color:#fff;border-radius:28px;padding:clamp(22px,3vw,32px)}
+.ticket h3{font-size:28px;color:var(--ambar)}
+.ticket .sub{margin:4px 0 20px;color:#D8C2B6;font-size:15px}
+.slots{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.slots li{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:var(--ron2);font-size:16px}
+.slots li.empty{color:#A98A7C;background:transparent;box-shadow:inset 0 0 0 1px #5A3A2E;border-style:dashed}
+.slots li span:last-child{color:var(--ambar);font-weight:700;white-space:nowrap}
+.cryo{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:14px;background:var(--ron2);margin-bottom:18px;cursor:pointer;font-size:15px;line-height:1.4}
+.cryo input{width:22px;height:22px;accent-color:var(--sunset);flex:none;margin-top:1px}
+.cryo b{display:block;font-size:16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.fields label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#D8C2B6}
+.fields input{font:inherit;font-size:16px;min-height:46px;padding:0 12px;border-radius:10px;border:1px solid #5A3A2E;background:#1F0E09;color:#fff;color-scheme:dark}
+.total{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid #5A3A2E;padding-top:16px;margin-bottom:16px}
+.total span{color:#D8C2B6;font-size:15px}
+.total strong{font:400 40px/1 Gloock,serif;white-space:nowrap}
+.ticket .btn{width:100%}
+.ticket .msg{min-height:22px;margin:10px 0 0;font-size:14px;color:var(--lima)}
+@media(max-width:900px){.builder,.combo-head{grid-template-columns:1fr}.ticket{position:static}}
+@media(max-width:560px){.drinks{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}
+</style>
+<section id="combo" class="combo"><div class="wrap">
+<div class="combo-head">
+<h2>Arma tu Crazy Combo</h2>
+<p>Elige tres cócteles del menú y preparamos 30 tragos de cada uno: 90 en total, servidos durante 2 horas o hasta agotar existencia.</p>
+</div>
+<div class="builder">
+<div class="menu">
+<h3>El menú</h3>
+<p class="hint" id="hint">Elige 3 cócteles.</p>
+<ul class="drinks" id="drinks"></ul>
+</div>
+<aside class="ticket" aria-live="polite">
+<h3>Tu combo</h3>
+<p class="sub">Barra móvil, bartender, camarero, preparación y vasos incluidos.</p>
+<ul class="slots" id="slots"></ul>
+<label class="cryo"><input type="checkbox" id="cryo"><span><b>Experiencia criogénica</b>Efecto de humo con nitrógeno líquido, RD$3,500 adicionales.</span></label>
+<div class="fields">
+<label>Fecha del evento<input type="date" id="fecha"></label>
+<label>Ciudad o sector<input type="text" id="lugar" placeholder="Ej. Punta Cana"></label>
+</div>
+<div class="total"><span>Total</span><strong id="total">RD$18,000</strong></div>
+<button class="btn btn-sun" id="send" type="button">Reservar por WhatsApp</button>
+<p class="msg" id="msg"></p>
+</aside>
+</div>
+</div></section>
+
+<style>
+.events .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,80px);align-items:center;padding-block:clamp(64px,9vw,112px)}
+.events h2{font-size:clamp(38px,5vw,60px)}
+.events p{color:var(--suave);max-width:44ch}
+.ev{list-style:none;margin:28px 0 0;padding:0}
+.ev li{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;padding:18px 0;border-top:1px solid #EADBD1}
+.ev li:last-child{border-bottom:1px solid #EADBD1}
+.ev b{font:400 24px Gloock,serif}
+.ev span{color:var(--suave);font-size:15px;align-self:center}
+.ev i{grid-row:span 2;width:14px;height:14px;border-radius:50%;margin-top:9px;background:var(--sunset)}
+.ev li:nth-child(2) i{background:var(--ambar)}
+.ev li:nth-child(3) i{background:var(--lima)}
+.ev li:nth-child(4) i{background:var(--ron)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.duo img{width:100%;object-fit:cover;border-radius:22px}
+.duo img:first-child{aspect-ratio:404/719}
+.duo img:last-child{aspect-ratio:404/480;margin-top:64px}
+@media(max-width:860px){.events .wrap{grid-template-columns:1fr}}
+</style>
+<section id="eventos" class="events"><div class="wrap">
+<div>
+<h2>Cada celebración pide su brindis</h2>
+<p>Montamos la barra en tu casa, salón, finca o playa. Tú pones la fecha y los invitados; nosotros, los cócteles.</p>
+<ul class="ev">
+<li><i></i><b>Bodas</b><span>Recepciones al aire libre y en salón.</span></li>
+<li><i></i><b>Cumpleaños</b><span>Fiestas privadas y celebraciones familiares.</span></li>
+<li><i></i><b>Graduaciones</b><span>Un toque de distinción para tu logro.</span></li>
+<li><i></i><b>Empresas y eventos</b><span>Activaciones, cierres de año y encuentros.</span></li>
+</ul>
+</div>
+<div class="duo">
+<img src="img/mesa.jpg" alt="Cócteles con orquídeas y fresas listos para servir">
+<img src="img/barra.jpg" alt="Tres cócteles con el logo de Brisa & Ron sobre la barra">
+</div>
+</div></section>
+
+<style>
+.gal{background:var(--ron);color:#fff}
+.gal .wrap{padding-block:clamp(64px,9vw,112px)}
+.gal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:36px}
+.gal h2{font-size:clamp(38px,5vw,60px)}
+.gal-head a{color:var(--ambar);font-weight:600}
+.strip{display:grid;grid-template-columns:1.1fr .9fr 1fr;gap:14px}
+.strip figure{margin:0}
+.strip img{width:100%;height:100%;object-fit:cover;border-radius:22px;aspect-ratio:3/4}
+.strip figcaption{margin-top:10px;font-size:15px;color:#D8C2B6}
+.strip figure:nth-child(2){margin-top:48px}
+@media(max-width:760px){.strip{grid-template-columns:1fr 1fr}.strip figure:first-child{grid-column:span 2}.strip figure:first-child img{aspect-ratio:4/3}.strip figure:nth-child(2){margin-top:0}}
+</style>
+<section id="galeria" class="gal"><div class="wrap">
+<div class="gal-head"><h2>Recién servidos</h2><a href="https://www.instagram.com/brisa.ron.rd/">Más en @brisa.ron.rd</a></div>
+<div class="strip">
+<figure><img src="img/tragos.jpg" alt="Cuba libre y cóctel de ron con limón deshidratado"><figcaption>Cuba libre y ron con limón</figcaption></figure>
+<figure><img src="img/sunrise.jpg" alt="Tequila sunrise con cereza y naranja deshidratada"><figcaption>Tequila sunrise</figcaption></figure>
+<figure><img src="img/mesa.jpg" alt="Mesa de cócteles decorada con orquídeas" style="object-position:center 70%"><figcaption>Cócteles decorados con orquídeas</figcaption></figure>
+</div>
+</div></section>
+
+<style>
+.foot{background:var(--sunset);color:#fff}
+.foot .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-block:56px 26px}
+.foot h2{font-size:clamp(34px,4vw,48px)}
+.foot p{margin:0;line-height:1.9}
+.foot a{color:#fff;font-weight:700}
+.foot .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:22px;border-top:1px solid rgba(255,255,255,.35);font-size:14px}
+@media(max-width:760px){.foot .wrap{grid-template-columns:1fr}}
+</style>
+<footer id="contacto" class="foot"><div class="wrap">
+<h2>Tu evento merece brindar con Brisa &amp; Ron.</h2>
+<p><strong>Cotizaciones y reservas</strong><br>WhatsApp: <a href="https://wa.me/18493947318">849-394-7318</a><br>Instagram: <a href="https://www.instagram.com/brisa.ron.rd/">@brisa.ron.rd</a></p>
+<p><strong>Dónde trabajamos</strong><br>En todo el país.<br>Reserva con anticipación: las fechas de diciembre se llenan rápido.</p>
+<div class="legal"><span>© 2026 Brisa &amp; Ron</span><span>Diseño y desarrollo: SDM Web Studio</span></div>
+</div></footer>
+
+<script>
+{
+const MENU=[
+  ['Mojito de limón','Ron, menta y limón'],
+  ['Mojito de chinola','Con chinola fresca'],
+  ['Mojito de fresa','Con fresas naturales'],
+  ['Cuba libre','Ron, cola y limón'],
+  ['Ron con limón','El clásico de la casa'],
+  ['Tequila sunrise','Tequila, naranja y granadina'],
+  ['Blue lagoon','Vodka, blue curaçao y limón'],
+  ['Margarita clásica','Tequila, triple sec y limón'],
+  ['Gin tonic clásico','Ginebra y agua tónica'],
+  ['Sangría tropical','Vino y frutas de temporada']
+];
+const BASE=18000,CRYO=3500,MAX=3;
+const picked=[];
+const list=document.getElementById('drinks'),slots=document.getElementById('slots'),hint=document.getElementById('hint');
+const total=document.getElementById('total'),cryo=document.getElementById('cryo'),msg=document.getElementById('msg');
+const fmt=n=>'RD$'+n.toLocaleString('en-US');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+list.innerHTML=MENU.map((d,i)=>`<li><button type="button" data-i="${i}" aria-pressed="false"><span class="dot"></span><span class="nm">${esc(d[0])}<small>${esc(d[1])}</small></span></button></li>`).join('');
+const btns=[...list.querySelectorAll('button')];
+function render(){
+  btns.forEach(b=>{const i=+b.dataset.i,k=picked.indexOf(i);b.setAttribute('aria-pressed',k>-1);b.querySelector('.dot').textContent=k>-1?k+1:'';b.disabled=k<0&&picked.length>=MAX});
+  slots.innerHTML=[0,1,2].map(k=>picked[k]!=null?`<li><span>${esc(MENU[picked[k]][0])}</span><span>30 tragos</span></li>`:`<li class="empty"><span>Cóctel ${k+1}</span><span></span></li>`).join('');
+  const left=MAX-picked.length;
+  hint.textContent=left?`Elige ${left} ${left===1?'cóctel más':'cócteles más'}.`.replace('Elige 3 cócteles más.','Elige 3 cócteles.'):'Listo: tus 3 cócteles están elegidos. Toca uno para cambiarlo.';
+  total.textContent=fmt(BASE+(cryo.checked?CRYO:0));
+}
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,k=picked.indexOf(i);if(k>-1)picked.splice(k,1);else if(picked.length<MAX)picked.push(i);msg.textContent='';render()});
+cryo.addEventListener('change',render);
+document.getElementById('send').addEventListener('click',()=>{
+  if(picked.length<MAX){msg.textContent=`Te falta elegir ${MAX-picked.length} ${MAX-picked.length===1?'cóctel':'cócteles'} del menú.`;return}
+  const f=document.getElementById('fecha').value,l=document.getElementById('lugar').value.trim();
+  const t='Hola Brisa & Ron, quiero reservar un Crazy Combo:\n'+picked.map(i=>`• 30 × ${MENU[i][0]}`).join('\n')+(cryo.checked?'\n• Con experiencia criogénica':'')+`\nFecha: ${f||'por definir'}\nLugar: ${l||'por definir'}\nTotal estimado: ${fmt(BASE+(cryo.checked?CRYO:0))}`;
+  location.href='https://wa.me/18493947318?text='+encodeURIComponent(t);
+});
+render();
+}
+</script>
+</body>
+</html>
