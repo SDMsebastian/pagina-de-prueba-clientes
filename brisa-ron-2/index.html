@@ -248,11 +248,12 @@ img{display:block;max-width:100%}
 
 <!-- ============ FOTOS ============ -->
 <style>
-.fotos{background:var(--wine);color:#fff;padding-block:clamp(70px,10vw,120px);overflow:hidden}
+.fotos{background:var(--wine);color:#fff;padding-block:clamp(70px,10vw,120px) clamp(40px,6vw,80px);overflow:hidden}
 .fotos-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:40px}
 .fotos h2{font-size:clamp(42px,6vw,76px);color:var(--sand)}
 .fotos-head p{margin:0;color:#F3C9D3;max-width:36ch}
-.prints{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(5vw,20px) 40px;scrollbar-width:thin}
+.prints{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(5vw,20px) 30px;scrollbar-width:none}
+.prints::-webkit-scrollbar{display:none}
 .print{flex:none;width:min(300px,72vw);background:#fff;color:var(--ink);padding:12px 12px 18px;border-radius:6px;scroll-snap-align:center;box-shadow:0 24px 40px -20px rgba(0,0,0,.6);rotate:var(--r);transition:rotate .3s,transform .3s}
 .print:hover{rotate:0deg;transform:translateY(-6px)}
 .print img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
@@ -305,7 +306,7 @@ img{display:block;max-width:100%}
 <!-- ============ CIERRE ============ -->
 <style>
 .close{position:relative;overflow:hidden;background:var(--coral);color:#fff;text-align:center;padding:clamp(80px,12vw,150px) 20px clamp(40px,6vw,70px);isolation:isolate}
-.close::before{content:"";position:absolute;left:50%;bottom:-38vw;width:76vw;max-width:900px;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:var(--mango);z-index:-1;
+.close::before{content:"";position:absolute;left:50%;bottom:-52vw;width:76vw;max-width:900px;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:var(--mango);z-index:-1;
   -webkit-mask:linear-gradient(#000 0 40%,transparent 40% 44%,#000 44% 52%,transparent 52% 56%,#000 56%);mask:linear-gradient(#000 0 40%,transparent 40% 44%,#000 44% 52%,transparent 52% 56%,#000 56%)}
 .close h2{font-size:clamp(46px,7.5vw,104px);text-shadow:0 5px 0 rgba(107,29,58,.45)}
 .close p{font-size:19px;max-width:44ch;margin:20px auto 32px;color:#FFF1E0}
