@@ -74,18 +74,18 @@ img{display:block;max-width:100%}
 @keyframes sway{from{rotate:-1.5deg}to{rotate:1.8deg}}
 @keyframes wv{to{transform:translateX(25%)}}
 
-.hero-copy{position:relative;z-index:3;text-align:center;padding:clamp(40px,7vh,90px) 20px 0;max-width:980px;margin:0 auto}
-.hero h1{font-size:clamp(58px,10.5vw,150px);line-height:.92;color:#fff;text-shadow:0 6px 0 rgba(58,18,48,.55)}
+.hero-copy{position:relative;z-index:3;text-align:center;padding:clamp(24px,5vh,70px) 20px 0;max-width:980px;margin:0 auto}
+.hero h1{font-size:clamp(54px,8.6vw,128px);line-height:.92;color:#fff;text-shadow:0 6px 0 rgba(58,18,48,.55)}
 .hero h1 span{display:block;opacity:0;transform:translateY(40px);animation:in .9s cubic-bezier(.2,.8,.2,1) forwards}
 .hero h1 span:nth-child(2){animation-delay:.15s}
 @keyframes in{to{opacity:1;transform:none}}
 .hero .tag{font-size:clamp(18px,2vw,22px);font-weight:600;color:#FFE9C7;margin:22px auto 0;max-width:36ch;opacity:0;animation:in .8s ease .6s forwards}
 .hero .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px;opacity:0;animation:in .8s ease .8s forwards}
-.badge{position:absolute;z-index:4;right:max(5vw,20px);bottom:9%;width:150px;height:150px;display:grid;place-items:center;text-align:center;border-radius:50%;background:var(--lime);color:var(--ink);font:800 14px/1.15 Figtree,sans-serif;rotate:-10deg;animation:spin 24s linear infinite}
+.badge{position:absolute;z-index:4;right:max(5vw,20px);bottom:16%;width:150px;height:150px;display:grid;place-items:center;text-align:center;border-radius:50%;background:var(--lime);color:var(--ink);font:800 14px/1.15 Figtree,sans-serif;rotate:-10deg;animation:spin 24s linear infinite}
 .badge b{display:block;font:400 30px/1 Shrikhand,serif}
 @keyframes spin{to{rotate:350deg}}
 .badge-in{display:grid;place-items:center;animation:spin 24s linear infinite reverse}
-@media(max-width:700px){.badge{width:112px;height:112px;font-size:12px;bottom:4%}.badge b{font-size:22px}}
+@media(max-width:700px){.badge{width:112px;height:112px;font-size:12px;bottom:12%;right:auto;left:20px}.badge b{font-size:22px}}
 </style>
 <header class="hero" id="inicio">
 <div class="nav"><div class="wrap">
@@ -161,7 +161,7 @@ img{display:block;max-width:100%}
 .straw.on{transform:none;opacity:1}
 .smoke{position:absolute;left:50%;top:6%;width:80%;height:46%;translate:-50% 0;pointer-events:none;opacity:0;transition:opacity .8s}
 .smoke.on{opacity:1}
-.smoke i{position:absolute;bottom:0;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 65%);filter:blur(6px);animation:rise 3.6s ease-in infinite}
+.smoke i{position:absolute;bottom:0;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(150,128,160,.55),rgba(150,128,160,0) 65%);filter:blur(5px);animation:rise 3.6s ease-in infinite}
 .smoke i:nth-child(1){left:6%}.smoke i:nth-child(2){left:30%;animation-delay:-1.2s}.smoke i:nth-child(3){left:52%;animation-delay:-2.4s}
 @keyframes rise{0%{transform:translateY(40%) scale(.5);opacity:0}25%{opacity:.9}100%{transform:translateY(-90%) scale(1.4);opacity:0}}
 .glass-cap{font:400 22px/1.2 Shrikhand,serif;color:var(--wine);margin:10px 0 0;min-height:1.2em}
