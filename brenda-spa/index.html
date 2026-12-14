@@ -292,9 +292,9 @@ const opt=(name,val,label,cls='')=>`<label class="opt ${cls}"><input type="radio
 $('svc').innerHTML=SVC.map(s=>opt('svc',s,esc(s))).join('');
 $('times').innerHTML=TIMES.map(t=>opt('time',t,esc(t))).join('');
 
-/* Próximos 7 días a partir de mañana (fecha local), sin domingos */
+/* Próximos 6 días a partir de mañana (fecha local), sin domingos */
 const days=[];const d=new Date();d.setHours(12,0,0,0);
-while(days.length<7){d.setDate(d.getDate()+1);if(d.getDay()!==0)days.push(new Date(d))}
+while(days.length<6){d.setDate(d.getDate()+1);if(d.getDay()!==0)days.push(new Date(d))}
 const wd=x=>x.toLocaleDateString('es-MX',{weekday:'short'}).replace('.','');
 const mo=x=>x.toLocaleDateString('es-MX',{month:'short'}).replace('.','');
 const full=x=>x.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
