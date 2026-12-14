@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brenda Spa — Faciales, corporales y masajes</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&family=Allura&display=swap" rel="stylesheet">
+<style>
+/* Brenda Spa. Idea: una pausa. La portada respira contigo (un círculo que se expande y se recoge),
+   y reservar es elegir tu ritual paso a paso. Colores de su marca: verde salvia, hoja, lino y dorado. */
+:root{
+  --hoja:#1F3A2E;     /* verde profundo del logo */
+  --salvia:#6F8F72;
+  --brote:#A9BFA2;
+  --niebla:#EEF2EC;   /* fondo verde muy claro */
+  --lino:#FBFAF6;
+  --oro:#B4935A;
+  --rubor:#EBD3CB;    /* el rosa de su tarjeta de regalo */
+  --texto:#24332B;
+  --suave:#5E6E64;
+  --linea:#DDE5DA;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--lino);color:var(--texto);font:300 18px/1.7 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+.script{font-family:Allura,cursive;font-weight:400}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,22px)}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:999px;font:500 16px Jost,sans-serif;letter-spacing:.02em;text-decoration:none;border:0;cursor:pointer;transition:background .3s,color .3s,transform .3s}
+.btn-hoja{background:var(--hoja);color:#fff}.btn-hoja:hover{background:#2C4D3E}
+.btn-linea{background:transparent;color:var(--hoja);box-shadow:inset 0 0 0 1px var(--hoja)}.btn-linea:hover{background:var(--hoja);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<p style="margin:0;background:var(--hoja);color:#CFE0CB;text-align:center;font-size:13px;padding:8px 16px">Vista previa de la propuesta de SDM Web Studio para Brenda Spa</p>
+
+<!-- ============ NAVEGACIÓN ============ -->
+<style>
+.nav{position:sticky;top:0;z-index:30;background:rgba(251,250,246,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:52px;height:46px;object-fit:cover;border-radius:50%}
+.brand b{font:400 22px/1 Marcellus,serif;color:var(--hoja);letter-spacing:.04em}
+.menu{display:flex;gap:30px;font-size:16px}
+.menu a{text-decoration:none;color:var(--suave)}.menu a:hover{color:var(--hoja)}
+@media(max-width:860px){.menu{display:none}}
+</style>
+<header class="nav"><div class="wrap">
+<a class="brand" href="#inicio" aria-label="Brenda Spa, inicio"><img src="img/logo.jpg" alt=""><b>Brenda Spa</b></a>
+<nav class="menu"><a href="#tratamientos">Tratamientos</a><a href="#reservar">Reservar</a><a href="#regalo">Tarjeta de regalo</a><a href="#visitanos">Visítanos</a></nav>
+<a class="btn btn-hoja" href="#reservar" style="min-height:44px;padding:0 22px;font-size:15px">Agendar cita</a>
+</div></header>
+
+<!-- ============ PORTADA: respira ============ -->
+<style>
+.hero{position:relative;overflow:hidden;background:var(--niebla)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center;padding-block:clamp(56px,8vw,110px)}
+.hero .script{font-size:clamp(30px,3.4vw,42px);color:var(--salvia);display:block;margin-bottom:6px;opacity:0;animation:rise 1.2s ease .2s forwards}
+.hero h1{font-size:clamp(46px,6.4vw,88px);color:var(--hoja);opacity:0;animation:rise 1.2s ease .4s forwards}
+.hero p{font-size:19px;color:var(--suave);max-width:42ch;margin:24px 0 34px;opacity:0;animation:rise 1.2s ease .6s forwards}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:rise 1.2s ease .8s forwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.breath{position:relative;aspect-ratio:1;max-width:480px;width:100%;justify-self:center;display:grid;place-items:center}
+.breath .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--brote);animation:breathe 10s ease-in-out infinite}
+.breath .ring:nth-child(2){inset:9%;animation-delay:-.6s;border-color:rgba(169,191,162,.7)}
+.breath .ring:nth-child(3){inset:18%;animation-delay:-1.2s;border-color:rgba(180,147,90,.5)}
+.breath .core{position:relative;width:66%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 40px 60px -40px rgba(31,58,46,.6);animation:breathe 10s ease-in-out infinite}
+.breath .core img{width:100%;height:100%;object-fit:cover}
+.breath .say{position:absolute;bottom:2%;left:50%;translate:-50% 0;font:400 15px Jost,sans-serif;letter-spacing:.3em;color:var(--salvia);text-transform:lowercase}
+.breath .say span{display:inline-block;min-width:7ch;text-align:center}
+@keyframes breathe{0%,100%{transform:scale(.9)}45%,55%{transform:scale(1.04)}}
+.leaf{position:absolute;pointer-events:none;color:var(--brote);opacity:.55}
+.leaf.a{left:-40px;bottom:-30px;width:220px;rotate:-20deg;animation:sway 9s ease-in-out infinite alternate}
+.leaf.b{right:-30px;top:-20px;width:170px;rotate:160deg;animation:sway 11s ease-in-out -3s infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.breath{max-width:360px}}
+</style>
+<section class="hero" id="inicio">
+<svg class="leaf a" viewBox="0 0 100 160" aria-hidden="true"><path fill="currentColor" d="M50 155C10 120 5 60 50 5c45 55 40 115 0 150z"/><path d="M50 150V20M50 60 30 40M50 80 28 62M50 100 30 86M50 60l20-20M50 80l22-18M50 100l20-14" stroke="#FBFAF6" stroke-width="2" fill="none"/></svg>
+<svg class="leaf b" viewBox="0 0 100 160" aria-hidden="true"><path fill="currentColor" d="M50 155C10 120 5 60 50 5c45 55 40 115 0 150z"/><path d="M50 150V20M50 60 30 40M50 80 28 62M50 100 30 86M50 60l20-20M50 80l22-18M50 100l20-14" stroke="#FBFAF6" stroke-width="2" fill="none"/></svg>
+<div class="wrap">
+<div>
+<span class="script">Cuídate, siéntete bien, luce increíble</span>
+<h1>Un momento solo para ti</h1>
+<p>Faciales, tratamientos corporales y masajes en un espacio tranquilo, hechos a la medida de tu piel y de tu cuerpo.</p>
+<div class="cta"><a class="btn btn-hoja" href="#reservar">Agendar mi cita</a><a class="btn btn-linea" href="#tratamientos">Ver tratamientos</a></div>
+</div>
+<div class="breath" aria-hidden="true">
+<div class="ring"></div><div class="ring"></div><div class="ring"></div>
+<div class="core"><img src="img/monstera.jpg" alt=""></div>
+<div class="say"><span id="say">inhala</span></div>
+</div>
+</div>
+</section>
+
+<!-- ============ TRATAMIENTOS ============ -->
+<style>
+.trat{padding-block:clamp(80px,10vw,130px)}
+.trat-head{display:grid;grid-template-columns:1fr 1fr;gap:20px 60px;align-items:end;margin-bottom:50px}
+.trat-head h2{font-size:clamp(38px,4.8vw,62px);color:var(--hoja)}
+.trat-head p{margin:0;color:var(--suave);max-width:44ch}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--linea)}
+.col{padding:34px 34px 10px 0}
+.col+.col{padding-left:34px;border-left:1px solid var(--linea)}
+.col svg{width:44px;height:44px;color:var(--salvia);margin-bottom:18px}
+.col h3{font-size:30px;color:var(--hoja);margin-bottom:6px}
+.col .sub{color:var(--suave);font-size:16px;margin:0 0 20px}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{padding:14px 0;border-top:1px solid var(--linea)}
+.col li b{display:block;font-weight:500;color:var(--texto)}
+.col li span{font-size:15px;color:var(--suave)}
+@media(max-width:900px){.trat-head{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.col,.col+.col{padding:30px 0 10px;border-left:0;border-top:1px solid var(--linea)}}
+</style>
+<section class="trat" id="tratamientos"><div class="wrap">
+<div class="trat-head">
+<h2>Tratamientos pensados para ti</h2>
+<p>Antes de empezar revisamos tu piel y lo que quieres lograr, para recomendarte el tratamiento que de verdad te va a funcionar.</p>
+</div>
+<div class="cols">
+<div class="col">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><ellipse cx="24" cy="22" rx="12" ry="15"/><path d="M18 20h.01M30 20h.01M19 29c3 2.5 7 2.5 10 0"/><path d="M8 40c4-6 10-6 16-3s12 3 16-3"/></svg>
+<h3>Faciales</h3><p class="sub">Piel limpia, luminosa y cuidada.</p>
+<ul><li><b>Limpieza facial profunda</b><span>Con peeling, para una piel limpia por más tiempo.</span></li><li><b>Facial personalizado</b><span>Diseñado según tu tipo de piel.</span></li><li><b>Exfoliación</b><span>Renueva la piel y mejora su textura.</span></li></ul>
+</div>
+<div class="col">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M17 6c-3 8-3 14 0 18s3 12-1 18M31 6c3 8 3 14 0 18s-3 12 1 18"/><path d="M17 24h14"/></svg>
+<h3>Corporales</h3><p class="sub">Moldea, reafirma y siéntete bien.</p>
+<ul><li><b>HIFU corporal</b><span>Ayuda a reafirmar y moldear zonas específicas.</span></li><li><b>Tratamiento personalizado</b><span>Un plan de sesiones según tu objetivo.</span></li></ul>
+</div>
+<div class="col">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 30h36M10 30v8M38 30v8"/><circle cx="14" cy="22" r="4"/><path d="M19 24c6-3 14-3 21 0"/><path d="M24 10c-2 3 2 4 0 7M30 10c-2 3 2 4 0 7"/></svg>
+<h3>Masajes</h3><p class="sub">Suelta la tensión del día.</p>
+<ul><li><b>Masaje relajante</b><span>En piernas o espalda. Libera la tensión muscular y el cansancio.</span></li></ul>
+</div>
+</div>
+</div></section>
+
+<!-- ============ CABINA ============ -->
+<style>
+.cabina{position:relative;background:var(--hoja);color:#fff;overflow:hidden}
+.cabina .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center;padding-block:clamp(70px,9vw,120px)}
+.cabina figure{margin:0;border-radius:200px 200px 24px 24px;overflow:hidden}
+.cabina figure img{width:100%;aspect-ratio:5/4;object-fit:cover;transform:scale(1.06);transition:transform 6s ease}
+.cabina figure.in img{transform:scale(1)}
+.cabina .script{font-size:clamp(34px,4vw,48px);color:var(--brote)}
+.cabina h2{font-size:clamp(34px,4.2vw,54px);margin:4px 0 20px}
+.cabina p{color:#CFE0CB;max-width:42ch}
+.cabina ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.cabina li{display:flex;gap:14px;align-items:baseline;color:#E8F0E5}
+.cabina li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--oro);translate:0 -2px}
+@media(max-width:900px){.cabina .wrap{grid-template-columns:1fr}}
+</style>
+<section class="cabina"><div class="wrap">
+<figure id="fig"><img src="img/cabina.jpg" alt="Cabina de masajes con toallas blancas, aceites y velas"></figure>
+<div>
+<span class="script">En cabina</span>
+<h2>Tu tiempo, sin prisa</h2>
+<p>Cada cita es solo para ti. Aromas suaves, luz tenue y manos que saben lo que hacen.</p>
+<ul><li>Atención con cita previa</li><li>Productos para continuar tu cuidado en casa</li><li>Recomendaciones según tu tipo de piel</li></ul>
+</div>
+</div></section>
+
+<!-- ============ RESERVAR ============ -->
+<style>
+.res{background:var(--niebla);padding-block:clamp(80px,10vw,130px)}
+.res-head{text-align:center;max-width:640px;margin:0 auto 44px}
+.res-head h2{font-size:clamp(38px,4.8vw,62px);color:var(--hoja)}
+.res-head p{color:var(--suave);margin:14px 0 0}
+.booker{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;max-width:1040px;margin:0 auto}
+.panel{background:var(--lino);border-radius:28px;padding:clamp(22px,3vw,36px)}
+.step{border:0;margin:0 0 28px;padding:0}
+.step:last-child{margin-bottom:0}
+.step legend{font:400 22px Marcellus,serif;color:var(--hoja);margin-bottom:14px;padding:0}
+.step legend small{font:400 14px Jost,sans-serif;color:var(--salvia);margin-left:8px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.opt span{display:block;padding:11px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--linea);background:#fff;font-size:16px;font-weight:400;transition:background .25s,color .25s,box-shadow .25s}
+.opt input:hover+span{box-shadow:inset 0 0 0 1px var(--salvia)}
+.opt input:checked+span{background:var(--hoja);color:#fff;box-shadow:none}
+.opt input:focus-visible+span{outline:2px solid var(--oro);outline-offset:2px}
+.opt.day span{text-align:center;min-width:76px;border-radius:16px;padding:10px 12px;line-height:1.25}
+.opt.day span small{display:block;font-size:13px;opacity:.75;text-transform:capitalize}
+.opt.day span b{font:400 22px Marcellus,serif}
+.panel input[type=text]{width:100%;font:inherit;font-size:16px;min-height:50px;padding:0 16px;border-radius:14px;border:1px solid var(--linea);background:#fff;color:var(--texto)}
+.summary{position:sticky;top:96px;background:var(--hoja);color:#fff;border-radius:28px;padding:30px;align-self:start}
+.summary h3{font-size:26px;margin-bottom:18px}
+.summary dl{margin:0 0 22px;display:grid;gap:12px}
+.summary dt{font-size:13px;color:var(--brote);letter-spacing:.04em}
+.summary dd{margin:0;font-size:17px;min-height:1.6em;transition:color .3s}
+.summary dd.empty{color:#7F9D88}
+.summary dd.pop{animation:glow .6s ease}
+@keyframes glow{from{color:var(--oro)}to{color:#fff}}
+.summary .btn{width:100%;background:var(--oro);color:#fff}
+.summary .btn:hover{background:#9E7E47}
+.summary .msg{min-height:22px;margin:12px 0 0;font-size:14px;color:var(--rubor)}
+@media(max-width:900px){.booker{grid-template-columns:1fr}.summary{position:static}}
+</style>
+<section class="res" id="reservar"><div class="wrap">
+<div class="res-head">
+<h2>Agenda tu cita</h2>
+<p>Elige tu tratamiento, el día y la hora que prefieras. Te confirmamos por WhatsApp.</p>
+</div>
+<div class="booker">
+<form class="panel" id="f" novalidate>
+<fieldset class="step"><legend>Tratamiento</legend><div class="opts" id="svc"></div></fieldset>
+<fieldset class="step"><legend>Día <small>próximos días</small></legend><div class="opts" id="days"></div></fieldset>
+<fieldset class="step"><legend>Horario</legend><div class="opts" id="times"></div></fieldset>
+<fieldset class="step"><legend>Tu nombre</legend><input type="text" id="nom" placeholder="¿Cómo te llamas?" autocomplete="given-name"></fieldset>
+</form>
+<aside class="summary" aria-live="polite">
+<h3>Tu cita</h3>
+<dl>
+<div><dt>Tratamiento</dt><dd id="sSvc" class="empty">Sin elegir</dd></div>
+<div><dt>Día</dt><dd id="sDay" class="empty">Sin elegir</dd></div>
+<div><dt>Horario</dt><dd id="sTime" class="empty">Sin elegir</dd></div>
+</dl>
+<button class="btn" type="button" id="send">Confirmar por WhatsApp</button>
+<p class="msg" id="msg"></p>
+</aside>
+</div>
+</div></section>
+
+<!-- ============ TARJETA DE REGALO ============ -->
+<style>
+.gift .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,80px);align-items:center;padding-block:clamp(80px,10vw,130px)}
+.card{position:relative;aspect-ratio:1.6;border-radius:24px;background:var(--rubor);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 40px 60px -40px rgba(107,70,60,.55);transform:rotate(-4deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:rotate(0) translateY(-6px)}
+.card::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(180,147,90,.6)}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 66%);transform:translateX(-120%);animation:shine 5s ease-in-out 1.5s infinite}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.card .mono{font:400 46px/1 Marcellus,serif;color:var(--hoja)}
+.card .script{font-size:clamp(34px,4vw,46px);color:var(--hoja)}
+.card small{font-size:14px;color:#6B544C}
+.gift h2{font-size:clamp(38px,4.8vw,62px);color:var(--hoja)}
+.gift p{color:var(--suave);max-width:44ch;margin:18px 0 30px}
+@media(max-width:900px){.gift .wrap{grid-template-columns:1fr}.card{max-width:440px}}
+</style>
+<section class="gift" id="regalo"><div class="wrap">
+<div class="card" aria-hidden="true"><span class="mono">BS</span><div><span class="script">Tarjeta de regalo</span><br><small>Brenda Spa · válida para el tratamiento que elijas</small></div></div>
+<div>
+<h2>Regala un momento de calma</h2>
+<p>Para cumpleaños, aniversarios o simplemente para decir gracias. Tú eliges el tratamiento y nosotros preparamos la tarjeta.</p>
+<a class="btn btn-hoja" id="giftBtn" href="#">Pedir una tarjeta de regalo</a>
+</div>
+</div></section>
+
+<!-- ============ VISÍTANOS ============ -->
+<style>
+.visit{background:var(--niebla);text-align:center;padding-block:clamp(80px,10vw,120px)}
+.visit .script{font-size:clamp(38px,5vw,60px);color:var(--salvia)}
+.visit h2{font-size:clamp(34px,4.4vw,56px);color:var(--hoja);margin-top:4px}
+.visit p{color:var(--suave);margin:18px auto 30px;max-width:40ch}
+.visit .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+footer{background:var(--hoja);color:#AFC7AB;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:22px}
+footer a{color:#fff}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--hoja);display:grid;place-items:center;box-shadow:0 14px 28px -10px rgba(31,58,46,.6)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+<section class="visit" id="visitanos">
+<span class="script">Te esperamos</span>
+<h2>Ciudad Guzmán, Jalisco</h2>
+<p>Atendemos con cita previa. Escríbenos y te compartimos la ubicación exacta.</p>
+<div class="row"><a class="btn btn-hoja" href="#reservar">Agendar cita</a><a class="btn btn-linea" href="https://www.instagram.com/brenda_spa_/">Ver Instagram</a></div>
+</section>
+<footer><div class="wrap"><span>© 2026 Brenda Spa</span><span><a href="https://www.instagram.com/brenda_spa_/">@brenda_spa_</a></span><span>Diseño y desarrollo: SDM Web Studio</span></div></footer>
+<a class="wa" id="waBtn" href="#" aria-label="Escribir por WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+{
+/* Número que recibe las reservas (cámbialo aquí cuando el spa tenga el suyo) */
+const WA='18299895998';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+$('waBtn').href=wa('Hola Brenda Spa, quiero información sobre sus tratamientos.');
+$('giftBtn').href=wa('Hola Brenda Spa, quiero regalar una tarjeta de regalo.');
+
+const SVC=['Limpieza facial profunda','Facial personalizado','Exfoliación','HIFU corporal','Tratamiento corporal','Masaje relajante'];
+const TIMES=['10:00 a. m.','11:30 a. m.','1:00 p. m.','4:00 p. m.','5:30 p. m.','7:00 p. m.'];
+const opt=(name,val,label,cls='')=>`<label class="opt ${cls}"><input type="radio" name="${name}" value="${esc(val)}"><span>${label}</span></label>`;
+$('svc').innerHTML=SVC.map(s=>opt('svc',s,esc(s))).join('');
+$('times').innerHTML=TIMES.map(t=>opt('time',t,esc(t))).join('');
+
+/* Próximos 7 días a partir de mañana (fecha local), sin domingos */
+const days=[];const d=new Date();d.setHours(12,0,0,0);
+while(days.length<7){d.setDate(d.getDate()+1);if(d.getDay()!==0)days.push(new Date(d))}
+const wd=x=>x.toLocaleDateString('es-MX',{weekday:'short'}).replace('.','');
+const mo=x=>x.toLocaleDateString('es-MX',{month:'short'}).replace('.','');
+const full=x=>x.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+$('days').innerHTML=days.map((x,i)=>opt('day',i,`<small>${esc(wd(x))}</small><b>${x.getDate()}</b><small>${esc(mo(x))}</small>`,'day')).join('');
+
+const val=n=>{const r=document.querySelector(`input[name=${n}]:checked`);return r?r.value:null};
+function upd(id,text){const el=$(id);const was=el.textContent;el.textContent=text||'Sin elegir';el.classList.toggle('empty',!text);if(text&&text!==was&&!reduce){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}}
+$('f').addEventListener('change',()=>{const di=val('day');upd('sSvc',val('svc'));upd('sDay',di!=null?full(days[+di]):'');upd('sTime',val('time'));$('msg').textContent=''});
+$('send').addEventListener('click',()=>{
+  const s=val('svc'),di=val('day'),t=val('time');
+  const miss=[!s&&'el tratamiento',di==null&&'el día',!t&&'el horario'].filter(Boolean);
+  if(miss.length){$('msg').textContent='Te falta elegir '+miss.join(', ').replace(/, ([^,]*)$/,' y $1')+'.';return}
+  const n=$('nom').value.trim();
+  location.href=wa(`Hola Brenda Spa, quiero agendar una cita.\nTratamiento: ${s}\nDía: ${full(days[+di])}\nHorario: ${t}\nNombre: ${n||'-'}`);
+});
+
+/* La palabra de la portada sigue el ritmo del círculo */
+if(!reduce){const say=$('say');let inh=true;setInterval(()=>{inh=!inh;say.textContent=inh?'inhala':'exhala'},5000)}
+
+/* Aparición suave al bajar */
+const els=document.querySelectorAll('.col,.trat-head,.res-head,.gift h2,.gift p,.visit h2');
+if(!reduce&&'IntersectionObserver' in window){
+  els.forEach(e=>e.classList.add('reveal'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  els.forEach(e=>io.observe(e));
+  const fo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');fo.unobserve(e.target)}}),{threshold:.3});
+  fo.observe($('fig'));
+}else $('fig').classList.add('in');
+}
+</script>
+</body>
+</html>

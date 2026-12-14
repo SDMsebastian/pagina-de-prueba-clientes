@@ -8,3 +8,4 @@ Maquetas de páginas web para clientes potenciales.
 - Brisa & Ron: https://sdmsebastian.github.io/pagina-de-prueba-clientes/brisa-ron/
 - Brisa & Ron (versión 2): https://sdmsebastian.github.io/pagina-de-prueba-clientes/brisa-ron-2/
 - Soleando: https://sdmsebastian.github.io/pagina-de-prueba-clientes/soleando/
+- Brenda Spa: https://sdmwebstudio.com/pagina-de-prueba-clientes/brenda-spa/
