@@ -80,10 +80,10 @@ img{display:block;max-width:100%}
 .board-top b{font:700 15px Unbounded,sans-serif;color:var(--amarillo)}
 .board-top span{font-size:13px;color:#9CC8D4}
 .rows{display:grid;gap:8px}
-.row{display:grid;grid-template-columns:1.6fr 1fr .9fr;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06)}
+.row{display:grid;grid-template-columns:2.1fr 1fr .9fr;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06)}
 .row .head{font-size:12px;color:#9CC8D4;background:none;padding:0}
-.flap{display:flex;gap:2px;flex-wrap:wrap}
-.flap i{font:700 clamp(12px,1.2vw,15px)/1 Unbounded,sans-serif;font-style:normal;display:inline-grid;place-items:center;min-width:1.15em;height:1.75em;padding:0 2px;border-radius:4px;background:#0B4A5F;color:#fff;position:relative;overflow:hidden}
+.flap{display:flex;gap:2px;flex-wrap:nowrap}
+.flap i{font:700 clamp(10px,.95vw,13px)/1 Unbounded,sans-serif;font-style:normal;display:grid;place-items:center;flex:1 1 0;min-width:0;height:28px;padding:0;border-radius:4px;background:#0B4A5F;color:#fff;position:relative;overflow:hidden}
 .flap i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.35)}
 .flap i.flip{animation:flip .32s ease-in-out}
 @keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg);background:#13657E}100%{transform:rotateX(0)}}
@@ -97,7 +97,7 @@ img{display:block;max-width:100%}
 .sunball{position:absolute;left:-90px;bottom:-110px;width:280px;height:280px;border-radius:50%;background:var(--amarillo);opacity:.55;z-index:0}
 .hero .wrap>*{position:relative;z-index:1}
 @media(max-width:920px){.hero .wrap{grid-template-columns:1fr}.orbit{display:none}}
-@media(max-width:520px){.row{grid-template-columns:1fr auto}.row .status{display:none}.row.headrow span:last-child{display:none}}
+@media(max-width:520px){.row{grid-template-columns:1fr auto}.flap i{height:24px;font-size:10px}.row .status{display:none}.row.headrow span:last-child{display:none}}
 </style>
 <section class="hero" id="inicio">
 <div class="sunball" aria-hidden="true"></div>
