@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forja Training Club · Demo de página para gimnasios</title>
+<meta name="description" content="Demo de página web animada para gimnasios, por SDM Web Studio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--con:#d7d6d1;--con2:#cbcac4;--ink:#141414;--mute:#55554f;--red:#d8322b;--blue:#2457c5;--yel:#f2c230;--grn:#2e8b4e;--line:rgba(20,20,20,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--con);color:var(--ink);font-family:"Work Sans",system-ui,sans-serif;font-size:17px;line-height:1.6}
+a{color:inherit}:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 26px}
+.d{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:.005em}
+.demo{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:9px 16px}
+.demo a{color:var(--yel);font-weight:600}
+header{position:sticky;top:0;z-index:20;background:var(--con);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+.logo{font-family:"Big Shoulders Display";font-weight:900;font-size:28px;text-decoration:none;letter-spacing:.02em}
+.logo span{color:var(--red)}
+header ul{display:flex;gap:28px;list-style:none;font-weight:500;font-size:15px}
+header ul a{text-decoration:none}header ul a:hover{color:var(--red)}
+.btn{display:inline-block;font-family:"Big Shoulders Display";font-weight:800;font-size:19px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:#fff;padding:13px 22px;border-radius:4px;border:0;cursor:pointer}
+.btn:hover{background:var(--red)}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+@media(max-width:820px){header ul{display:none}}
+.track{height:460vh;position:relative}
+.track.static{height:auto}
+.stick{position:sticky;top:66px;height:calc(100vh - 66px);min-height:560px;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;overflow:hidden}
+.track.static .stick{position:relative}
+.copy{padding-left:max(26px,calc((100vw - 1160px)/2 + 26px))}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+.plates{display:inline-flex;gap:4px}.plates i{width:10px;height:10px;border-radius:50%}
+h1.d{font-size:clamp(3.4rem,8.6vw,8rem)}
+h1 .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.copy p{max-width:36ch;margin:22px 0 28px;color:var(--mute);font-size:1.08rem}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.stage{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.stage svg{height:min(64vh,560px);width:auto;overflow:visible}
+.cue{text-align:center;margin-top:6px}
+.cue b{display:block;font-family:"Big Shoulders Display";font-weight:900;font-size:clamp(2.6rem,5vw,4rem);text-transform:uppercase;line-height:1}
+.cue small{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.reps{position:absolute;right:max(26px,calc((100vw - 1160px)/2 + 26px));top:8%;text-align:right}
+.reps b{font-family:"Big Shoulders Display";font-weight:900;font-size:5rem;line-height:.8;display:block;color:var(--red)}
+.reps span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.meter{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--con2)}
+.meter i{display:block;height:100%;width:0;background:var(--ink)}
+@media(max-width:820px){.reps{display:none!important}.ctas .btn{font-size:16px;padding:11px 16px}.ctas{flex-wrap:nowrap}.cue b{font-size:2.2rem}.stick{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:22px}.copy{padding:0 22px}.copy p{margin:12px 0 16px;font-size:1rem}h1.d{font-size:clamp(3rem,15vw,4.6rem)}.stage svg{height:31vh}.reps{top:6%}.reps b{font-size:3.4rem}}
+section{padding:110px 0}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:46px}
+.hd h2{font-size:clamp(2.8rem,6vw,5rem)}
+.hd p{max-width:40ch;color:var(--mute)}
+.progs{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.prog{padding:26px 22px 30px;border-right:1px solid var(--line)}
+.prog:last-child{border-right:0}
+.prog .dot{width:44px;height:44px;border-radius:50%;margin-bottom:22px;box-shadow:inset 0 0 0 9px rgba(0,0,0,.18)}
+.prog h3{font-family:"Big Shoulders Display";font-weight:900;font-size:2rem;text-transform:uppercase;line-height:1;margin-bottom:10px}
+.prog p{color:var(--mute);font-size:.96rem}
+.prog small{display:block;margin-top:14px;font-weight:600;font-size:13px}
+@media(max-width:900px){.progs{grid-template-columns:1fr 1fr}.prog:nth-child(2){border-right:0}.prog{border-bottom:1px solid var(--line)}}
+@media(max-width:520px){.progs{grid-template-columns:1fr}.prog{border-right:0}}
+.dark{background:var(--ink);color:#f1f0ec}
+.dark .hd p{color:#a9a8a1}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:30px 26px;display:flex;flex-direction:column}
+.plan.top{background:#f1f0ec;color:var(--ink);border-color:#f1f0ec}
+.plan h3{font-family:"Big Shoulders Display";font-weight:800;font-size:1.6rem;text-transform:uppercase}
+.price{font-family:"Big Shoulders Display";font-weight:900;font-size:3.6rem;line-height:1;margin:14px 0 4px}
+.price small{font-size:1.1rem;font-weight:600}
+.plan .per{font-size:14px;opacity:.7}
+.plan ul{list-style:none;margin:22px 0 26px;display:grid;gap:9px;font-size:.96rem}
+.plan li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yel);margin-right:10px;vertical-align:1px}
+.plan.top li::before{background:var(--red)}
+.plan .btn{margin-top:auto;text-align:center;background:#f1f0ec;color:var(--ink)}
+.plan.top .btn{background:var(--ink);color:#fff}
+.plan .btn:hover{background:var(--red);color:#fff}
+.badge{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--red);color:#fff;padding:4px 10px;border-radius:3px;margin-bottom:12px}
+@media(max-width:860px){.plans{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line)}
+th{font-family:"Big Shoulders Display";font-weight:800;font-size:1.15rem;text-transform:uppercase;letter-spacing:.03em}
+td:first-child{font-weight:600;white-space:nowrap}
+.sched{overflow-x:auto}
+.end{text-align:center;padding:120px 0}
+.end h2{font-size:clamp(3rem,8vw,6.4rem)}
+.end p{color:var(--mute);margin:18px auto 28px;max-width:42ch}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="demo">Demo de página para gimnasios hecha por SDM Web Studio · <a data-wa="Hola Sebastián, vi la demo del gimnasio y quiero una página así." href="#">Quiero una así para mi gimnasio</a></div>
+<header><div class="wrap"><a class="logo" href="#top">FORJA<span>.</span></a>
+<ul><li><a href="#programas">Programas</a></li><li><a href="#planes">Membresías</a></li><li><a href="#horario">Horario</a></li></ul>
+<a class="btn" href="#planes">Únete</a></div></header>
+<main id="top">
+<div class="track" id="track"><div class="stick">
+  <div class="copy">
+    <p class="tag"><span class="plates"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--yel)"></i><i style="background:var(--grn)"></i></span>Training club · Santo Domingo</p>
+    <h1 class="d">Forja tu<br><span class="out">fuerza</span></h1>
+    <p>Fuerza, técnica y comunidad. Entrenamientos guiados por coaches, en grupos pequeños, para que cada repetición cuente.</p>
+    <div class="ctas"><a class="btn" href="#planes">Ver membresías</a><a class="btn ghost" href="#programas">Programas</a></div>
+  </div>
+  <div class="stage">
+    <svg id="fig" viewBox="-120 -290 260 305" role="img" aria-label="Figura de una persona haciendo sentadilla y press con barra"><ellipse cx="-5" cy="4" rx="80" ry="7" fill="rgba(20,20,20,.12)"/><line x1="-115" y1="0" x2="135" y2="0" stroke="#141414" stroke-width="2"/></svg>
+    <div class="cue"><b id="cue">Listo</b><small>Desliza para entrenar</small></div>
+  </div>
+  <div class="reps" aria-hidden="true"><b id="rep">0</b><span>Repeticiones</span></div>
+  <div class="meter"><i id="meter"></i></div>
+</div></div>
+
+<section id="programas"><div class="wrap">
+  <div class="hd"><h2 class="d">Programas</h2><p>Escoge cómo quieres entrenar. Todos los programas tienen un coach contigo de principio a fin.</p></div>
+  <div class="progs">
+    <div class="prog"><div class="dot" style="background:var(--red)"></div><h3>Fuerza</h3><p>Sentadilla, peso muerto y press con técnica de verdad.</p><small>60 min · grupos de 8</small></div>
+    <div class="prog"><div class="dot" style="background:var(--blue)"></div><h3>Funcional</h3><p>Circuitos que mezclan fuerza y cardio para todo el cuerpo.</p><small>45 min · todos los niveles</small></div>
+    <div class="prog"><div class="dot" style="background:var(--yel)"></div><h3>Movilidad</h3><p>Flexibilidad y postura para entrenar sin dolor.</p><small>40 min · recuperación</small></div>
+    <div class="prog"><div class="dot" style="background:var(--grn)"></div><h3>Personal</h3><p>Plan hecho para ti, con seguimiento semana a semana.</p><small>Citas 1 a 1</small></div>
+  </div>
+</div></section>
+
+<section class="dark" id="planes"><div class="wrap">
+  <div class="hd"><h2 class="d">Membresías</h2><p>Sin contratos largos. Puedes cambiar de plan cuando quieras.</p></div>
+  <div class="plans">
+    <div class="plan"><h3>Básico</h3><p class="price"><small>RD$</small>2,500</p><p class="per">al mes</p><ul><li>Sala de pesas libre</li><li>Horario completo</li><li>Evaluación inicial</li></ul><a class="btn" data-wa="Hola Forja, me interesa el plan Básico." href="#">Quiero este plan</a></div>
+    <div class="plan top"><span class="badge">El más escogido</span><h3>Club</h3><p class="price"><small>RD$</small>3,900</p><p class="per">al mes</p><ul><li>Clases ilimitadas</li><li>Sala de pesas libre</li><li>Plan de entrenamiento</li><li>Evaluación cada mes</li></ul><a class="btn" data-wa="Hola Forja, me interesa el plan Club." href="#">Quiero este plan</a></div>
+    <div class="plan"><h3>Personal</h3><p class="price"><small>RD$</small>7,500</p><p class="per">al mes</p><ul><li>8 sesiones 1 a 1</li><li>Plan de nutrición básico</li><li>Todo lo del plan Club</li></ul><a class="btn" data-wa="Hola Forja, me interesa el plan Personal." href="#">Quiero este plan</a></div>
+  </div>
+</div></section>
+
+<section id="horario"><div class="wrap">
+  <div class="hd"><h2 class="d">Horario</h2><p>Abrimos temprano y cerramos tarde, para que entrenes antes o después del trabajo.</p></div>
+  <div class="sched"><table>
+    <thead><tr><th>Hora</th><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th><th>Sábado</th></tr></thead>
+    <tbody>
+      <tr><td>6:00 a. m.</td><td>Fuerza</td><td>Funcional</td><td>Fuerza</td><td>Funcional</td><td>Fuerza</td><td>Funcional</td></tr>
+      <tr><td>12:00 p. m.</td><td>Funcional</td><td>Movilidad</td><td>Funcional</td><td>Movilidad</td><td>Funcional</td><td>—</td></tr>
+      <tr><td>6:00 p. m.</td><td>Fuerza</td><td>Funcional</td><td>Fuerza</td><td>Funcional</td><td>Fuerza</td><td>—</td></tr>
+      <tr><td>7:30 p. m.</td><td>Movilidad</td><td>Fuerza</td><td>Movilidad</td><td>Fuerza</td><td>—</td><td>—</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2 class="d">Tu primera<br>semana es gratis</h2>
+  <p>Ven, conoce a los coaches y entrena con el grupo. Si te gusta, te quedas.</p>
+  <a class="btn" data-wa="Hola Forja, quiero mi semana gratis." href="#">Reservar por WhatsApp</a>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Forja Training Club es un negocio de ejemplo.</span><span>Diseño y desarrollo: <a href="https://sdmwebstudio.com">SDM Web Studio</a></span></div></footer>
+<script>
+/* Figura articulada animada con el scroll. Uso: Fig.mount(svg, {keys, colors, bar, bag}) */
+var Fig=(function(){
+  var NS='http://www.w3.org/2000/svg',R=Math.PI/180;
+  var L={torso:72,head:15,neck:8,thigh:50,shin:50,ua:38,fa:36,foot:15};
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+  function dir(a,len){return[Math.sin(a*R)*len,Math.cos(a*R)*len]}
+  function ease(t){return t*t*(3-2*t)}
+  function lerp(a,b,t){var o={};for(var k in a)o[k]=a[k]+(b[k]-a[k])*t;return o}
+  function pose(keys,p){
+    var n=keys.length-1,x=Math.min(Math.max(p,0),1)*n,i=Math.min(Math.floor(x),n-1);
+    return {pose:lerp(keys[i].p,keys[i+1].p,ease(x-i)),i:x-i<.5?i:i+1};
+  }
+  function solve(q){
+    var hip=[0,0],kF=[hip[0]+dir(q.thF,L.thigh)[0],hip[1]+dir(q.thF,L.thigh)[1]],
+        aF=[kF[0]+dir(q.shF,L.shin)[0],kF[1]+dir(q.shF,L.shin)[1]],
+        kB=[hip[0]+dir(q.thB,L.thigh)[0],hip[1]+dir(q.thB,L.thigh)[1]],
+        aB=[kB[0]+dir(q.shB,L.shin)[0],kB[1]+dir(q.shB,L.shin)[1]];
+    var dx=-aF[0]-(q.ax||0),dy=-Math.max(aF[1],aB[1]);
+    function m(p){return[p[0]+dx,p[1]+dy]}
+    var H=m(hip),S=[H[0]+Math.sin(q.t*R)*L.torso,H[1]-Math.cos(q.t*R)*L.torso],
+        Hd=[S[0]+Math.sin(q.t*R)*(L.neck+L.head),S[1]-Math.cos(q.t*R)*(L.neck+L.head)];
+    function arm(u,f){var e=[S[0]+dir(u,L.ua)[0],S[1]+dir(u,L.ua)[1]];return[e,[e[0]+dir(f,L.fa)[0],e[1]+dir(f,L.fa)[1]]]}
+    var AF=arm(q.uaF,q.faF),AB=arm(q.uaB,q.faB);
+    return{H:H,S:S,Hd:Hd,kF:m(kF),aF:m(aF),kB:m(kB),aB:m(aB),eF:AF[0],hF:AF[1],eB:AB[0],hB:AB[1]};
+  }
+  function mount(svg,o){
+    var c=o.colors,g=el('g',{'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},svg);
+    var bag,bagG;
+    if(o.bag){bagG=el('g',{},svg);el('line',{x1:0,y1:-300,x2:0,y2:-210,stroke:c.rope,'stroke-width':2},bagG);
+      bag=el('rect',{x:-19,y:-212,width:38,height:112,rx:16,fill:c.bag,stroke:c.bagLine,'stroke-width':2},bagG)}
+    var plateBack=null;if(o.bar&&o.plateBehind){plateBack=el('g',{},g);el('circle',{r:21,fill:c.plate,stroke:c.plateEdge,'stroke-width':3},plateBack);el('circle',{r:5,fill:c.plateEdge},plateBack)}
+    function limb(col,w){return el('polyline',{stroke:col,'stroke-width':w},g)}
+    var legB=limb(c.back,15),armB=limb(c.back,13),torso=el('line',{stroke:c.front,'stroke-width':24},g),
+        head=el('circle',{r:L.head,fill:c.front},g),legF=limb(c.front,16),armF=limb(c.front,14),
+        fistF=el('circle',{r:8,fill:c.accent},g),fistB=el('circle',{r:7,fill:c.accentBack||c.back},g),plate;
+    if(plateBack)plate=plateBack;else if(o.bar){plate=el('g',{},g);el("circle",{r:21,fill:c.plate,stroke:c.plateEdge,'stroke-width':3},plate);el('circle',{r:5,fill:c.plateEdge},plate)}
+    var bagX=null;
+    function draw(q){
+      var s=solve(q),P=function(a){return a.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')};
+      legB.setAttribute('points',P([s.H,s.kB,s.aB,[s.aB[0]+L.foot,s.aB[1]]]));
+      legF.setAttribute('points',P([s.H,s.kF,s.aF,[s.aF[0]+L.foot,s.aF[1]]]));
+      armB.setAttribute('points',P([s.S,s.eB,s.hB]));armF.setAttribute('points',P([s.S,s.eF,s.hF]));
+      torso.setAttribute('x1',s.H[0]);torso.setAttribute('y1',s.H[1]);torso.setAttribute('x2',s.S[0]);torso.setAttribute('y2',s.S[1]);
+      head.setAttribute('cx',s.Hd[0]);head.setAttribute('cy',s.Hd[1]);
+      fistF.setAttribute('cx',s.hF[0]);fistF.setAttribute('cy',s.hF[1]);fistB.setAttribute('cx',s.hB[0]);fistB.setAttribute('cy',s.hB[1]);
+      if(plate)plate.setAttribute('transform','translate('+s.hF[0].toFixed(1)+','+s.hF[1].toFixed(1)+')');
+      if(bagG){
+        if(bagX===null)bagX=o.bagFromKey!=null?solve(o.keys[o.bagFromKey].p).hF[0]+12:o.bagX;
+        var reach=Math.max(s.hF[0],s.hB[0]),hit=Math.max(0,reach-(bagX-19))*1.4;
+        bagG.setAttribute('transform','translate('+bagX+',0) rotate('+(-Math.min(hit,12)).toFixed(1)+' 0 -300)');
+      }
+    }
+    return{draw:draw,solve:solve};
+  }
+  function scroll(track,svg,o,onPhase){
+    var f=mount(svg,o),last=-1,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){f.draw(o.keys[o.staticKey||0].p);onPhase&&onPhase(o.staticKey||0,0);track.classList.add('static');return}
+    var ticking=false;
+    function upd(){ticking=false;
+      var r=track.getBoundingClientRect(),span=track.offsetHeight-innerHeight,p=span>0?-r.top/span:0;
+      p=Math.min(Math.max(p,0),1);var res=pose(o.keys,p);f.draw(res.pose);
+      if(res.i!==last){last=res.i;onPhase&&onPhase(res.i,p)}
+      onPhase&&onPhase.progress&&onPhase.progress(p);
+    }
+    addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});
+    addEventListener('resize',upd);upd();
+  }
+  return{mount:mount,scroll:scroll};
+})();
+
+const wa=t=>'https://wa.me/18299895998?text='+encodeURIComponent(t);
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+const S={t:4,thF:2,shF:0,thB:-2,shB:0,uaF:-22,faF:168,uaB:-26,faB:166,ax:0},
+      Q={t:40,thF:88,shF:-28,thB:84,shB:-30,uaF:12,faF:200,uaB:8,faB:198,ax:0},
+      P={t:0,thF:2,shF:0,thB:-2,shB:0,uaF:178,faF:180,uaB:176,faB:178,ax:0};
+const keys=[{p:S,l:'Listo'},{p:Q,l:'Baja'},{p:S,l:'Sube'},{p:P,l:'Empuja'},{p:S,l:'Baja la barra'},{p:Q,l:'Baja'},{p:S,l:'Sube'},{p:P,l:'Empuja'},{p:S,l:'¡Bien hecho!'}];
+const cue=document.getElementById('cue'),rep=document.getElementById('rep'),meter=document.getElementById('meter');
+function phase(i){cue.textContent=keys[i].l;rep.textContent=i>=7?2:i>=3?1:0}
+phase.progress=p=>meter.style.width=(p*100).toFixed(1)+'%';
+Fig.scroll(document.getElementById('track'),document.getElementById('fig'),{keys,bar:true,plateBehind:true,staticKey:1,
+  colors:{front:'#141414',back:'#7a7973',accent:'#141414',accentBack:'#7a7973',plate:'#d8322b',plateEdge:'#141414'}},phase);
+</script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action Black Churchill · Tu primera clase es gratis</title>
+<meta name="description" content="Action Black Churchill, Santo Domingo. Boxing, fuerza, running, cycling y pilates. Clases ilimitadas con una sola membresía. Tu primera clase es gratis.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#000;--ink:#f4f3f7;--dim:#a19fb0;--line:rgba(255,255,255,.12);--vio:#8f5bff;--pink:#ff3d9a;--card:#0e0d12}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bk);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-stretch:100%;line-height:1.55;font-size:17px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+.disp{font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+.script{font-family:"Mrs Saint Delafield",cursive;font-weight:400;text-transform:none;letter-spacing:0}
+.btn{display:inline-flex;align-items:center;gap:10px;font:800 14px/1 Archivo,sans-serif;font-stretch:115%;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;padding:17px 24px;border-radius:999px;border:1.5px solid var(--ink);cursor:pointer;background:none;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--ink);color:var(--bk)}
+.btn.hot{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.hot:hover{background:#fff;color:var(--bk);border-color:#fff}
+nav{position:fixed;inset:0 0 auto;z-index:30;background:#000;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{text-decoration:none;display:flex;align-items:baseline;gap:2px}
+.logo b{font-stretch:125%;font-weight:900;font-size:24px;letter-spacing:-.02em;font-style:italic}
+.logo i{font-family:"Mrs Saint Delafield",cursive;font-style:normal;font-size:34px;color:var(--pink);line-height:0}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14px;font-weight:600}
+nav ul a{text-decoration:none;color:var(--dim)}nav ul a:hover{color:var(--ink)}
+nav .btn{padding:12px 18px;font-size:12px}
+@media(max-width:860px){nav ul{display:none}}
+
+/* hero scroll */
+.track{height:430vh;position:relative}
+.track.static{height:auto}
+.stick{position:sticky;top:0;height:100vh;min-height:620px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.track.static .stick{position:relative}
+.glow{position:absolute;right:-10vw;top:10vh;width:70vw;height:80vh;background:radial-gradient(closest-side,rgba(143,91,255,.35),transparent);pointer-events:none}
+.copy{position:relative;z-index:2;padding-left:max(26px,calc((100vw - 1180px)/2 + 26px))}
+.kick{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:22px}
+.kick span{color:var(--pink)}
+h1.disp{font-size:clamp(3rem,6.6vw,6.2rem)}
+.stick{padding-top:78px}
+h1 .strike{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.copy p.sub{max-width:34ch;margin:26px 0 30px;color:var(--dim);font-size:1.08rem}
+.copy p.sub strong{color:var(--ink)}
+.stage{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+.stage{flex-direction:column}
+.stage svg{width:min(520px,88%);max-height:72vh;height:auto;overflow:visible}
+.combo{text-align:center;margin-top:10px}
+.combo b{display:block;font-stretch:125%;font-weight:900;font-size:clamp(2.2rem,4vw,3.4rem);text-transform:uppercase;line-height:1;transition:color .2s}
+.combo small{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.combo.punch b{color:var(--pink)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vio),var(--pink))}
+.hint{position:absolute;left:max(26px,calc((100vw - 1180px)/2 + 26px));bottom:5vh;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+@media(max-width:860px){.stick{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:92px}.copy{padding:0 22px}.copy p.sub{margin:12px 0 16px;font-size:.98rem}.stage svg{width:auto;height:34vh;max-height:none}.hint{display:none}h1.disp{font-size:clamp(2.3rem,10vw,3.6rem)}.kick{margin-bottom:12px}.copy .btn{padding:14px 20px}nav .btn .long{display:none}}
+@media(min-width:861px){nav .btn .short{display:none}}
+
+/* offer band */
+.band{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--bk)}
+.band div{display:inline-block;animation:run 32s linear infinite;font-stretch:125%;font-weight:900;font-size:clamp(1.3rem,2.6vw,2rem);text-transform:uppercase}
+.band span{margin:0 26px}.band em{font-style:normal;color:var(--pink)}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.band div{animation:none}}
+
+section{padding:120px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.head h2{font-size:clamp(2.4rem,5vw,4.4rem)}
+.head p{max-width:40ch;color:var(--dim)}
+
+/* modalidades */
+.mods{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.mod{position:relative;border-radius:18px;overflow:hidden;background:var(--card);min-height:440px;display:flex;align-items:flex-end;border:1px solid var(--line)}
+.mod img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;transition:opacity .4s,transform .8s}
+.mod:hover img{opacity:.9;transform:scale(1.03)}
+.mod::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.9))}
+.mod .t{position:relative;z-index:2;padding:26px}
+.mod h3{font-stretch:125%;font-weight:900;font-size:2rem;text-transform:uppercase;line-height:1}
+.mod p{color:#d4d2de;font-size:.95rem;margin-top:8px;max-width:32ch}
+.mod .zone{display:inline-block;margin-bottom:12px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.35);padding:5px 10px;border-radius:999px}
+.m1{grid-column:span 5}.m2{grid-column:span 4}.m3{grid-column:span 3}
+.mod.plain{min-height:220px;background:linear-gradient(135deg,#1a1028,#0b0a10)}
+.mod.plain::after{display:none}
+.m4,.m5{grid-column:span 6}
+.mod.plain h3{font-size:2.4rem}
+@media(max-width:900px){.m1,.m2,.m3,.m4,.m5{grid-column:span 12}.mod{min-height:380px}.mod.plain{min-height:200px}}
+
+/* inauguracion */
+.open{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;align-items:stretch}
+.open figure{border-radius:18px;overflow:hidden;position:relative}
+.open img{width:100%;height:100%;object-fit:cover}
+.open figcaption{position:absolute;left:18px;bottom:16px;font-size:13px;color:#fff;background:rgba(0,0,0,.6);padding:6px 12px;border-radius:999px}
+.date{display:flex;gap:40px;margin-top:40px;flex-wrap:wrap}
+.date div b{display:block;font-stretch:125%;font-weight:900;font-size:3rem;line-height:1;color:var(--pink)}
+.date div span{color:var(--dim);font-size:14px}
+@media(max-width:860px){.open{grid-template-columns:1fr}}
+
+/* vino */
+.wine{border:1px solid var(--line);border-radius:22px;padding:56px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:radial-gradient(80% 120% at 0% 0%,rgba(255,61,154,.18),transparent 60%)}
+.wine .script{font-size:clamp(4rem,9vw,7rem);color:var(--pink);line-height:.8;text-shadow:0 0 18px rgba(255,61,154,.55)}
+.wine h3{font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:1.8rem;line-height:1.05;margin-bottom:10px}
+.wine p{color:var(--dim);max-width:48ch}
+@media(max-width:760px){.wine{grid-template-columns:1fr;padding:34px}}
+
+/* form */
+.free{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.free h2{font-size:clamp(2.6rem,5.4vw,4.8rem)}
+.free .lead{color:var(--dim);margin:20px 0 28px;max-width:38ch}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:baseline;color:#d4d2de}
+.steps li::before{content:counter(s);font-stretch:125%;font-weight:900;color:var(--pink);font-size:1.3rem;min-width:22px}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;display:grid;gap:16px}
+label{display:grid;gap:7px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:#000;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:14px;text-transform:none;letter-spacing:0;font-weight:500}
+input:focus,select:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,61,154,.25)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.err{color:#ff7aa8;font-size:14px;min-height:1.2em}
+form .btn{justify-content:center}
+form small{color:var(--dim);font-size:12px}
+@media(max-width:860px){.free{grid-template-columns:1fr;gap:40px}.row2{grid-template-columns:1fr}}
+
+/* visit */
+.visit{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.visit div{border:1px solid var(--line);border-radius:18px;padding:26px}
+.visit h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.visit p{font-size:1.05rem}
+.visit a{color:var(--pink)}
+@media(max-width:860px){.visit{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:34px 0 40px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--ink)}
+.wa{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center}
+.wa svg{width:30px;height:30px;fill:#fff}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Action Black, inicio"><b>ACTION</b><i>Black</i></a>
+  <ul><li><a href="#modalidades">Modalidades</a></li><li><a href="#club">El club</a></li><li><a href="#gratis">Clase gratis</a></li><li><a href="#visitanos">Visítanos</a></li></ul>
+  <a class="btn hot" href="#gratis"><span class="long">Primera clase gratis</span><span class="short">Clase gratis</span></a>
+</div></nav>
+
+<main id="top">
+<div class="track" id="track">
+  <div class="stick">
+    <div class="glow"></div>
+    <div class="copy">
+      <p class="kick"><span>●</span> Action Black Churchill · Santo Domingo</p>
+      <h1 class="disp">No somos un <span class="strike">f*cking</span> gimnasio</h1>
+      <p class="sub">Somos el modelo de entrenamiento más revolucionario. Boxing, fuerza, running, cycling y pilates en un solo club. <strong>Tu primera clase es gratis.</strong></p>
+      <a class="btn hot" href="#gratis">Reservar mi clase gratis</a>
+    </div>
+    <div class="stage">
+      <svg id="fig" viewBox="-115 -305 300 318" role="img" aria-label="Figura de un boxeador lanzando golpes a un saco"></svg>
+      <div class="combo" id="combo"><b id="comboT">Guardia</b><small>Desliza para entrenar</small></div>
+    </div>
+    <p class="hint">Sigue bajando ↓</p>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+</div>
+
+<div class="band" aria-hidden="true"><div>
+  <span>Clases ilimitadas</span><span><em>●</em></span><span>Una sola membresía</span><span><em>●</em></span><span>Primera clase gratis</span><span><em>●</em></span><span>Boxing · Fuerza · Running · Cycling · Pilates</span><span><em>●</em></span>
+  <span>Clases ilimitadas</span><span><em>●</em></span><span>Una sola membresía</span><span><em>●</em></span><span>Primera clase gratis</span><span><em>●</em></span><span>Boxing · Fuerza · Running · Cycling · Pilates</span><span><em>●</em></span>
+</div></div>
+
+<section id="modalidades"><div class="wrap">
+  <div class="head"><h2 class="disp">Entrena distinto<br>cada día</h2><p>Encuentra tu manera favorita de entrenar. Cambia de modalidad cuando quieras: todas entran en la misma membresía.</p></div>
+  <div class="mods">
+    <article class="mod m1"><img src="img/boxing.jpg" alt="Clase de boxeo en JAB Box Club" loading="lazy"><div class="t"><span class="zone">JAB Box Club</span><h3>Boxing</h3><p>Técnica, golpes y cardio con música y luces. Sales nuevo.</p></div></article>
+    <article class="mod m2"><img src="img/savage.jpg" alt="Sala Savage con letrero de neón y caminadoras" loading="lazy"><div class="t"><span class="zone">Savage · 60 min</span><h3>Running + fuerza</h3><p>Corres y levantas en la misma sesión.</p></div></article>
+    <article class="mod m3"><img src="img/squat.jpg" alt="Entrenamiento de fuerza con mancuernas" loading="lazy"><div class="t"><span class="zone">Fuerza</span><h3>Fuerza</h3><p>Pesas guiadas por coach.</p></div></article>
+    <article class="mod plain m4"><div class="t"><span class="zone">Cycling</span><h3>Cycling</h3><p>Ritmo, luces y una sala que se mueve contigo.</p></div></article>
+    <article class="mod plain m5"><div class="t"><span class="zone">Pilates</span><h3>Pilates</h3><p>Control, fuerza y postura. El equilibrio perfecto de tu semana.</p></div></article>
+  </div>
+</div></section>
+
+<section id="club" style="padding-top:20px"><div class="wrap">
+  <div class="head"><h2 class="disp">Ya llegamos a<br>Santo Domingo</h2><p>Abrimos las puertas de Action Black Churchill con una gran fiesta. Ahora te toca a ti vivirlo.</p></div>
+  <div class="open">
+    <figure><img src="img/inauguracion.jpg" alt="Corte de cinta en la inauguración de Action Black Churchill" loading="lazy"><figcaption>Inauguración, 3 de diciembre</figcaption></figure>
+    <figure><img src="img/celebracion.jpg" alt="Equipo de Action Black celebrando la apertura" loading="lazy"></figure>
+  </div>
+  <div class="date">
+    <div><b>+7</b><span>modalidades en un solo club</span></div>
+    <div><b>∞</b><span>clases con una membresía</span></div>
+    <div><b>1ª</b><span>clase gratis para conocernos</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="wine">
+    <div class="script" aria-hidden="true">Friday</div>
+    <div><h3>Viernes: entrenas y brindas</h3><p>El match perfecto de los viernes: un buen entrenamiento y una copa de vino para cerrar la semana con tu gente.</p></div>
+  </div>
+</div></section>
+
+<section id="gratis"><div class="wrap free">
+  <div>
+    <h2 class="disp">Tu primera<br>clase es <span style="color:var(--pink)">gratis</span></h2>
+    <p class="lead">Escoge la modalidad que quieres probar y te escribimos por WhatsApp para confirmar tu cupo.</p>
+    <ol class="steps">
+      <li>Llena tus datos y escoge la clase.</li>
+      <li>Te confirmamos el horario por WhatsApp.</li>
+      <li>Ven al club y entrena con nosotros.</li>
+    </ol>
+  </div>
+  <form id="f" novalidate>
+    <label>Nombre<input id="n" autocomplete="name" required></label>
+    <label>Teléfono<input id="t" type="tel" autocomplete="tel" placeholder="809 000 0000" required></label>
+    <div class="row2">
+      <label>Modalidad<select id="m"><option>Boxing</option><option>Savage (running + fuerza)</option><option>Fuerza</option><option>Cycling</option><option>Pilates</option><option>No sé, recomiéndenme</option></select></label>
+      <label>Día preferido<select id="d"><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option></select></label>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn hot" type="submit">Reservar por WhatsApp</button>
+    <small>Cupos limitados por clase. Aplican términos y condiciones.</small>
+  </form>
+</div></section>
+
+<section id="visitanos" style="padding-top:0"><div class="wrap">
+  <div class="visit">
+    <div><h3>Dónde estamos</h3><p>Multicentro Sirena Churchill, 3er nivel<br>Av. Winston Churchill esq. Ángel Severo Cabral, local L31</p><p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=Multicentro+Sirena+Churchill+Santo+Domingo" target="_blank" rel="noopener">Abrir en Google Maps</a></p></div>
+    <div><h3>Escríbenos</h3><p><a data-wa="Hola Action Black Churchill, quiero información." href="#">WhatsApp +1 (849) 571-1773</a></p><p style="margin-top:10px"><a href="https://www.instagram.com/actionblack.rd/" target="_blank" rel="noopener">@actionblack.rd</a></p></div>
+    <div><h3>Membresías y reservas</h3><p>Inscríbete y reserva tus clases en la plataforma oficial.</p><p style="margin-top:10px"><a href="https://www.actionblack.do" target="_blank" rel="noopener">actionblack.do</a></p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Action Black Churchill · República Dominicana</span><span>Propuesta de página de campaña por <a href="https://sdmwebstudio.com">SDM Web Studio</a></span></div></footer>
+<a class="wa" data-wa="Hola Action Black Churchill, quiero mi primera clase gratis." href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+/* Figura articulada animada con el scroll. Uso: Fig.mount(svg, {keys, colors, bar, bag}) */
+var Fig=(function(){
+  var NS='http://www.w3.org/2000/svg',R=Math.PI/180;
+  var L={torso:72,head:15,neck:8,thigh:50,shin:50,ua:38,fa:36,foot:15};
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+  function dir(a,len){return[Math.sin(a*R)*len,Math.cos(a*R)*len]}
+  function ease(t){return t*t*(3-2*t)}
+  function lerp(a,b,t){var o={};for(var k in a)o[k]=a[k]+(b[k]-a[k])*t;return o}
+  function pose(keys,p){
+    var n=keys.length-1,x=Math.min(Math.max(p,0),1)*n,i=Math.min(Math.floor(x),n-1);
+    return {pose:lerp(keys[i].p,keys[i+1].p,ease(x-i)),i:x-i<.5?i:i+1};
+  }
+  function solve(q){
+    var hip=[0,0],kF=[hip[0]+dir(q.thF,L.thigh)[0],hip[1]+dir(q.thF,L.thigh)[1]],
+        aF=[kF[0]+dir(q.shF,L.shin)[0],kF[1]+dir(q.shF,L.shin)[1]],
+        kB=[hip[0]+dir(q.thB,L.thigh)[0],hip[1]+dir(q.thB,L.thigh)[1]],
+        aB=[kB[0]+dir(q.shB,L.shin)[0],kB[1]+dir(q.shB,L.shin)[1]];
+    var dx=-aF[0]-(q.ax||0),dy=-Math.max(aF[1],aB[1]);
+    function m(p){return[p[0]+dx,p[1]+dy]}
+    var H=m(hip),S=[H[0]+Math.sin(q.t*R)*L.torso,H[1]-Math.cos(q.t*R)*L.torso],
+        Hd=[S[0]+Math.sin(q.t*R)*(L.neck+L.head),S[1]-Math.cos(q.t*R)*(L.neck+L.head)];
+    function arm(u,f){var e=[S[0]+dir(u,L.ua)[0],S[1]+dir(u,L.ua)[1]];return[e,[e[0]+dir(f,L.fa)[0],e[1]+dir(f,L.fa)[1]]]}
+    var AF=arm(q.uaF,q.faF),AB=arm(q.uaB,q.faB);
+    return{H:H,S:S,Hd:Hd,kF:m(kF),aF:m(aF),kB:m(kB),aB:m(aB),eF:AF[0],hF:AF[1],eB:AB[0],hB:AB[1]};
+  }
+  function mount(svg,o){
+    var c=o.colors,g=el('g',{'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},svg);
+    var bag,bagG;
+    if(o.bag){bagG=el('g',{},svg);el('line',{x1:0,y1:-300,x2:0,y2:-210,stroke:c.rope,'stroke-width':2},bagG);
+      bag=el('rect',{x:-19,y:-212,width:38,height:112,rx:16,fill:c.bag,stroke:c.bagLine,'stroke-width':2},bagG)}
+    function limb(col,w){return el('polyline',{stroke:col,'stroke-width':w},g)}
+    var legB=limb(c.back,15),armB=limb(c.back,13),torso=el('line',{stroke:c.front,'stroke-width':24},g),
+        head=el('circle',{r:L.head,fill:c.front},g),legF=limb(c.front,16),armF=limb(c.front,14),
+        fistF=el('circle',{r:8,fill:c.accent},g),fistB=el('circle',{r:7,fill:c.accentBack||c.back},g),plate;
+    if(o.bar){plate=el('g',{},g);el('circle',{r:23,fill:c.plate,stroke:c.plateEdge,'stroke-width':3},plate);el('circle',{r:5,fill:c.plateEdge},plate)}
+    var bagX=null;
+    function draw(q){
+      var s=solve(q),P=function(a){return a.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')};
+      legB.setAttribute('points',P([s.H,s.kB,s.aB,[s.aB[0]+L.foot,s.aB[1]]]));
+      legF.setAttribute('points',P([s.H,s.kF,s.aF,[s.aF[0]+L.foot,s.aF[1]]]));
+      armB.setAttribute('points',P([s.S,s.eB,s.hB]));armF.setAttribute('points',P([s.S,s.eF,s.hF]));
+      torso.setAttribute('x1',s.H[0]);torso.setAttribute('y1',s.H[1]);torso.setAttribute('x2',s.S[0]);torso.setAttribute('y2',s.S[1]);
+      head.setAttribute('cx',s.Hd[0]);head.setAttribute('cy',s.Hd[1]);
+      fistF.setAttribute('cx',s.hF[0]);fistF.setAttribute('cy',s.hF[1]);fistB.setAttribute('cx',s.hB[0]);fistB.setAttribute('cy',s.hB[1]);
+      if(plate)plate.setAttribute('transform','translate('+s.hF[0].toFixed(1)+','+s.hF[1].toFixed(1)+')');
+      if(bagG){
+        if(bagX===null)bagX=o.bagFromKey!=null?solve(o.keys[o.bagFromKey].p).hF[0]+12:o.bagX;
+        var reach=Math.max(s.hF[0],s.hB[0]),hit=Math.max(0,reach-(bagX-19))*1.4;
+        bagG.setAttribute('transform','translate('+bagX+',0) rotate('+(-Math.min(hit,12)).toFixed(1)+' 0 -300)');
+      }
+    }
+    return{draw:draw,solve:solve};
+  }
+  function scroll(track,svg,o,onPhase){
+    var f=mount(svg,o),last=-1,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){f.draw(o.keys[o.staticKey||0].p);onPhase&&onPhase(o.staticKey||0,0);track.classList.add('static');return}
+    var ticking=false;
+    function upd(){ticking=false;
+      var r=track.getBoundingClientRect(),span=track.offsetHeight-innerHeight,p=span>0?-r.top/span:0;
+      p=Math.min(Math.max(p,0),1);var res=pose(o.keys,p);f.draw(res.pose);
+      if(res.i!==last){last=res.i;onPhase&&onPhase(res.i,p)}
+      onPhase&&onPhase.progress&&onPhase.progress(p);
+    }
+    addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});
+    addEventListener('resize',upd);upd();
+  }
+  return{mount:mount,scroll:scroll};
+})();
+
+const WA='18495711773',wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+const G={t:10,thF:20,shF:4,thB:-24,shB:-14,uaF:28,faF:160,uaB:18,faB:168,ax:0},
+      J={t:16,thF:24,shF:6,thB:-26,shB:-16,uaF:92,faF:90,uaB:20,faB:166,ax:0},
+      C={t:27,thF:28,shF:8,thB:-30,shB:-28,uaF:30,faF:156,uaB:91,faB:88,ax:0};
+const keys=[{p:G,l:'Guardia'},{p:J,l:'1 · Jab'},{p:G,l:'Guardia'},{p:C,l:'2 · Cross'},{p:G,l:'Guardia'},{p:J,l:'1 · Jab'},{p:C,l:'2 · Cross'},{p:G,l:'¡Ahora tú!'}];
+const comboEl=document.getElementById('combo'),comboT=document.getElementById('comboT'),bar=document.getElementById('bar');
+function phase(i){comboT.textContent=keys[i].l;comboEl.classList.toggle('punch',keys[i].p!==G)}
+phase.progress=p=>{bar.style.width=(p*100).toFixed(1)+'%'};
+Fig.scroll(document.getElementById('track'),document.getElementById('fig'),{keys,bag:true,bagFromKey:1,staticKey:1,
+  colors:{front:'#f4f3f7',back:'#6d55b8',accent:'#ff3d9a',accentBack:'#b0408a',bag:'#15121d',bagLine:'#8f5bff',rope:'#5a5570'}},phase);
+const f=document.getElementById('f'),err=document.getElementById('err');
+f.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
+  if(!v('n')){err.textContent='Escribe tu nombre.';document.getElementById('n').focus();return}
+  if(v('t').replace(/\D/g,'').length<10){err.textContent='Escribe un teléfono de 10 dígitos.';document.getElementById('t').focus();return}
+  err.textContent='';
+  window.open(wa(`Hola Action Black Churchill, quiero mi primera clase gratis.\n\nNombre: ${v('n')}\nTeléfono: ${v('t')}\nModalidad: ${v('m')}\nDía preferido: ${v('d')}`),'_blank','noopener')});
+f.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>err.textContent=''));
+</script>
+</body>
+</html>
