@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elite Events · Bartenders y camareros para tu evento en RD</title>
+<meta name="description" content="Bartenders, camareros, montaje de mesas y snacks para eventos en villas, hoteles y salones de República Dominicana. Personal bilingüe. Cotiza por WhatsApp al (809) 707-0202.">
+<meta name="theme-color" content="#16120d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16120d; --ink-2:#221b13; --ink-line:rgba(233,174,58,.22);
+  --gold:#e9ae3a; --gold-soft:#f3cd7a; --gold-deep:#a8741a;
+  --ivory:#fbf6ec; --sand:#f2e7d3; --text:#2b241b; --muted:#6f6455;
+  --wine:#8b1c1c;
+  --serif:"Bodoni Moda", "Didot", Georgia, serif;
+  --sans:"Manrope", system-ui, sans-serif;
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--ivory);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,4.2vw,3.3rem)}
+.lede{color:var(--muted);max-width:56ch;font-size:1.05rem}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 .95rem/1 var(--sans);text-decoration:none;padding:16px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-soft)}
+.btn-line{border-color:rgba(251,246,236,.35);color:var(--ivory)}
+.btn-line:hover{border-color:var(--gold);color:var(--gold-soft)}
+.btn-dark{background:var(--ink);color:var(--ivory)}
+.btn-dark:hover{background:#000}
+
+/* nav */
+.nav{position:absolute;inset:0 0 auto;z-index:20}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:92px}
+.brand{text-decoration:none;color:var(--ivory);display:flex;flex-direction:column;line-height:1}
+.brand b{font:500 1.7rem/1 var(--serif);letter-spacing:.01em}
+.brand small{font:600 .62rem/1 var(--sans);letter-spacing:.32em;color:var(--gold);margin-top:7px;padding-left:2px}
+.nav ul{display:flex;gap:34px;list-style:none}
+.nav ul a{color:rgba(251,246,236,.78);text-decoration:none;font-size:.93rem;font-weight:500}
+.nav ul a:hover{color:var(--gold-soft)}
+.nav .btn{padding:12px 20px;font-size:.88rem}
+@media(max-width:900px){.nav ul{display:none}}
+
+/* hero */
+.hero{background:var(--ink);color:var(--ivory);position:relative;overflow:hidden;padding:150px 0 110px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 30%,rgba(233,174,58,.16),transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative}
+.hero-kicker{display:flex;align-items:center;gap:14px;color:var(--gold-soft);font-size:.95rem;margin-bottom:26px}
+.hero-kicker::before{content:"";width:42px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(2.8rem,5.4vw,4.7rem);font-weight:400}
+.hero h1 em{font-style:italic;color:var(--gold-soft)}
+.hero p.sub{margin:28px 0 38px;color:rgba(251,246,236,.75);max-width:46ch;font-size:1.08rem}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-venues{margin-top:52px;padding-top:26px;border-top:1px solid var(--ink-line);display:flex;gap:28px;flex-wrap:wrap;color:rgba(251,246,236,.6);font-size:.92rem}
+.hero-venues span{display:flex;align-items:center;gap:9px}
+.hero-venues span::before{content:"";width:5px;height:5px;transform:rotate(45deg);background:var(--gold)}
+
+.hero-visual{position:relative;padding-bottom:150px}
+.hero-photo{border-radius:220px 220px 6px 6px;overflow:hidden;aspect-ratio:4/4.4;border:1px solid var(--ink-line)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:38% 40%;transform:scale(1.06);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes settle{to{transform:scale(1)}}
+
+/* team builder */
+.builder{position:absolute;left:-46px;right:46px;bottom:0;background:var(--ivory);color:var(--text);border-radius:6px;padding:24px 26px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.builder h3{font-size:1.35rem;margin-bottom:4px}
+.builder .hint{color:var(--muted);font-size:.85rem}
+.b-row{display:flex;align-items:baseline;justify-content:space-between;margin:16px 0 6px}
+.b-row label{font-weight:600;font-size:.92rem}
+.b-row output{font:500 2rem/1 var(--serif)}
+input[type=range]{width:100%;accent-color:var(--gold-deep);height:28px;cursor:pointer}
+.staff{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;margin:10px 0 14px}
+.staff i{width:26px;height:36px;display:block;animation:pop .35s cubic-bezier(.3,1.5,.5,1) both}
+.staff i svg{width:100%;height:100%}
+@keyframes pop{from{transform:translateY(8px) scale(.6);opacity:0}}
+.b-sum{display:flex;justify-content:space-between;gap:18px;align-items:flex-end;border-top:1px solid #e6dbc6;padding-top:14px}
+.b-sum p{font-size:.9rem;line-height:1.45}
+.b-sum strong{display:block;font:500 1.55rem/1.1 var(--serif);color:var(--ink)}
+.b-sum .btn{padding:13px 18px;font-size:.85rem;white-space:nowrap}
+.legend{display:flex;gap:16px;font-size:.78rem;color:var(--muted);margin-top:10px}
+.legend span{display:flex;gap:6px;align-items:center}
+.legend b{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+@media(max-width:980px){
+  .hero{padding:128px 0 80px}
+  .hero .wrap{grid-template-columns:1fr;gap:56px}
+  .hero-visual{padding-bottom:0}
+  .builder{position:relative;left:auto;right:auto;margin:-70px 14px 0}
+}
+@media(max-width:560px){.b-sum{flex-direction:column;align-items:stretch}.b-sum .btn{justify-content:center}.legend{flex-wrap:wrap;gap:6px 14px}.legend span:last-child{flex-basis:100%}.hero-photo{aspect-ratio:4/3.6}}
+
+/* services */
+section{padding:120px 0}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:64px}
+@media(max-width:820px){.head{grid-template-columns:1fr;gap:18px}}
+.svc{display:grid;grid-template-columns:repeat(12,1fr);gap:26px}
+.svc article{grid-column:span 6;display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid #eadfca;border-radius:6px;overflow:hidden}
+.svc article img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.svc .txt{padding:32px 28px;display:flex;flex-direction:column}
+.svc h3{font-size:1.65rem;margin-bottom:12px}
+.svc p{color:var(--muted);font-size:.96rem}
+.svc .tag{margin-top:auto;padding-top:20px;font-size:.85rem;font-weight:600;color:var(--gold-deep)}
+.svc .wide{grid-column:span 12;grid-template-columns:1.25fr 1fr;background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.svc .wide .txt{padding:54px 52px;justify-content:center}
+.svc .wide h3{font-size:clamp(1.9rem,3vw,2.6rem)}
+.svc .wide p{color:rgba(251,246,236,.72);max-width:44ch}
+.svc .wide .tag{color:var(--gold-soft);margin-top:24px;padding:0}
+.langs{display:flex;gap:10px;margin-top:24px}
+.langs span{border:1px solid var(--ink-line);color:var(--gold-soft);padding:7px 14px;border-radius:999px;font-size:.85rem}
+@media(max-width:980px){.svc article{grid-column:span 12}}
+@media(max-width:560px){.svc article,.svc .wide{grid-template-columns:1fr}.svc article img{min-height:220px;max-height:260px}.svc .wide .txt{padding:36px 26px}}
+
+/* offer */
+.offer{background:var(--ink);color:var(--ivory);position:relative;overflow:hidden}
+.offer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.ticket{border:1px solid var(--gold);border-radius:6px;padding:44px 42px;position:relative;background:linear-gradient(160deg,rgba(233,174,58,.09),transparent 60%)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--ink);border:1px solid var(--gold);transform:translateY(-50%)}
+.ticket::before{left:-14px;clip-path:inset(0 0 0 50%)}
+.ticket::after{right:-14px;clip-path:inset(0 50% 0 0)}
+.ticket .what{font:400 1.5rem/1.25 var(--serif);color:var(--gold-soft)}
+.ticket .price{font:400 clamp(3.4rem,7vw,5.2rem)/1 var(--serif);margin:18px 0 6px}
+.ticket .price small{font:500 1rem var(--sans);color:rgba(251,246,236,.6);margin-right:8px;vertical-align:.9em}
+.ticket .save{display:inline-block;background:var(--wine);color:#fff;font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:999px}
+.ticket ul{list-style:none;margin:30px 0 32px;border-top:1px dashed rgba(233,174,58,.4);padding-top:24px;display:grid;gap:12px}
+.ticket li{display:flex;justify-content:space-between;gap:20px;color:rgba(251,246,236,.8)}
+.ticket li b{color:var(--ivory);font-weight:600}
+.offer h2 em{font-style:italic;color:var(--gold-soft)}
+.offer .lede{color:rgba(251,246,236,.7);margin:22px 0 0}
+.offer-photo{margin-top:40px;border-radius:6px;overflow:hidden;aspect-ratio:16/9}
+.offer-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+@media(max-width:900px){.offer .wrap{grid-template-columns:1fr;gap:48px}}
+
+/* real team */
+.real{background:var(--sand)}
+.real-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.real figure{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:3/4.4;background:#ddd}
+.real figure img{width:100%;height:100%;object-fit:cover}
+.real figcaption{position:absolute;left:0;right:0;bottom:0;padding:50px 20px 18px;color:#fff;background:linear-gradient(transparent,rgba(22,18,13,.85));font-size:.92rem}
+.real figcaption b{display:block;font:500 1.3rem/1.2 var(--serif)}
+.proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px;padding-top:40px;border-top:1px solid #d9c9ab}
+.proofs h3{font-size:1.3rem;margin-bottom:8px}
+.proofs p{color:var(--muted);font-size:.95rem}
+@media(max-width:820px){.real-grid{grid-template-columns:1fr 1fr}.real-grid figure:last-child{grid-column:span 2;aspect-ratio:16/10}.proofs{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:s;border-top:1px solid #e3d6bd}
+.steps li{list-style:none;padding:36px 34px 10px 0;counter-increment:s;position:relative}
+.steps li+li{padding-left:34px;border-left:1px solid #e3d6bd}
+.steps li::before{content:counter(s);font:italic 400 3.4rem/1 var(--serif);color:var(--gold-deep);display:block;margin-bottom:18px}
+.steps h3{font-size:1.4rem;margin-bottom:8px}
+.steps p{color:var(--muted);font-size:.96rem}
+@media(max-width:820px){.steps{grid-template-columns:1fr}.steps li+li{border-left:0;border-top:1px solid #e3d6bd;padding-left:0}}
+
+/* quote */
+.quote{background:#fff;border-top:1px solid #eadfca}
+.quote .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px}
+.quote aside img{border-radius:6px;margin-top:36px;aspect-ratio:4/3;object-fit:cover;width:100%}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.full{grid-column:span 2}
+.f label,.f legend{font-size:.85rem;font-weight:600}
+.f input,.f select,.f textarea{font:inherit;font-size:1rem;padding:14px 15px;border:1px solid #d9ccb3;border-radius:4px;background:var(--ivory);color:var(--text);width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--gold-deep);box-shadow:0 0 0 3px rgba(233,174,58,.25)}
+fieldset.f{border:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.chips label{font-weight:500;font-size:.92rem;display:flex;align-items:center;gap:8px;border:1px solid #d9ccb3;border-radius:999px;padding:10px 16px;cursor:pointer;background:var(--ivory)}
+.chips input{accent-color:var(--gold-deep);width:16px;height:16px}
+.chips label:has(input:checked){border-color:var(--gold-deep);background:#fbefd6}
+.form-foot{grid-column:span 2;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:8px}
+.form-foot small{color:var(--muted)}
+.err{color:var(--wine);font-size:.85rem;min-height:1.2em;grid-column:span 2}
+@media(max-width:900px){.quote .wrap{grid-template-columns:1fr;gap:40px}}
+@media(max-width:560px){form{grid-template-columns:1fr}.f.full,.form-foot,.err{grid-column:auto}}
+
+/* season */
+.season{position:relative;color:var(--ivory);padding:130px 0;overflow:hidden;background:var(--ink)}
+.season img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.season::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,18,13,.92) 30%,rgba(22,18,13,.2))}
+.season .wrap{position:relative;z-index:1}
+.season h2{max-width:15ch}
+.season p{max-width:44ch;margin:20px 0 34px;color:rgba(251,246,236,.8)}
+
+/* footer */
+footer{background:var(--ink);color:rgba(251,246,236,.7);padding:70px 0 34px;border-top:1px solid var(--ink-line)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.foot h4{color:var(--ivory);font:500 1.1rem var(--serif);margin-bottom:14px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--gold-soft)}
+.foot ul{list-style:none;display:grid;gap:8px;font-size:.95rem}
+.copy{margin-top:54px;padding-top:24px;border-top:1px solid rgba(251,246,236,.1);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.82rem;color:rgba(251,246,236,.45)}
+@media(max-width:760px){.foot{grid-template-columns:1fr}}
+
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+
+/* single load sequence */
+.in{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}.d5{animation-delay:.8s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .in{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Elite Events, inicio"><b>Elite Events</b><small>BARTENDER &amp; WAITERS</small></a>
+    <ul>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#promo">Promoción</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+      <li><a href="#cotizar">Cotizar</a></li>
+    </ul>
+    <a class="btn btn-gold" data-wa="Hola Elite Events, quiero cotizar personal para mi evento." href="#">Reservar</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="hero-kicker in d1">Bartenders y camareros en República Dominicana</p>
+      <h1 class="in d2">Tus invitados atendidos. <em>Tú disfrutas</em> tu fiesta.</h1>
+      <p class="sub in d3">Personal con experiencia para todo tipo de eventos: barra de cócteles, servicio de mesa, montaje y snacks. Nosotros nos encargamos de atender, tú de celebrar.</p>
+      <div class="ctas in d4">
+        <a class="btn btn-gold" href="#cotizar">Cotizar mi evento</a>
+        <a class="btn btn-line" data-wa="Hola Elite Events, quiero información sobre sus servicios." href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+          (809) 707-0202</a>
+      </div>
+      <div class="hero-venues in d5"><span>Villas</span><span>Hoteles</span><span>Salones de eventos</span><span>Empresas</span></div>
+    </div>
+
+    <div class="hero-visual in d3">
+      <div class="hero-photo"><img src="img/barra-equipo.jpg" alt="Bartender preparando un cóctel y camarero sirviendo bebidas en un evento" width="1193" height="664"></div>
+      <div class="builder" aria-labelledby="bt">
+        <h3 id="bt">Arma tu equipo</h3>
+        <p class="hint">Mueve la barra según tus invitados.</p>
+        <div class="b-row"><label for="guests">Invitados</label><output id="gOut" for="guests">40</output></div>
+        <input type="range" id="guests" min="10" max="150" step="5" value="40">
+        <div class="staff" id="staff" aria-hidden="true"></div>
+        <div class="b-sum">
+          <p id="bText" aria-live="polite">2 bartenders y 2 camareros<strong>Desde RD$18,000</strong></p>
+          <a class="btn btn-dark" id="bBtn" href="#">Pedir este equipo</a>
+        </div>
+        <div class="legend"><span><b style="background:var(--gold-deep)"></b>Bartender</span><span><b style="background:var(--ink)"></b>Camarero</span><span>Estimado con la promoción vigente</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="head">
+      <h2>Todo el servicio de tu evento, en un solo equipo</h2>
+      <p class="lede">Escoge lo que necesitas. Puedes contratar un servicio o combinarlos para que tu celebración funcione de principio a fin.</p>
+    </div>
+    <div class="svc">
+      <article>
+        <img src="img/coctel.jpg" alt="Bartender entregando un cóctel" loading="lazy">
+        <div class="txt"><h3>Bartenders y cócteles</h3><p>Barra de cócteles preparada y servida durante todo el evento, con bebidas frías y servicio ágil.</p><span class="tag">Barra de cócteles</span></div>
+      </article>
+      <article>
+        <img src="img/camarero-bandeja.jpg" alt="Camarero con bandeja de bocadillos" loading="lazy">
+        <div class="txt"><h3>Camareros</h3><p>Atención en mesa, pase de bocadillos y bebidas, y recogida para que todo se vea en orden.</p><span class="tag">Servicio de mesa</span></div>
+      </article>
+      <article>
+        <img src="img/montaje.jpg" alt="Montaje de mesa con servilleta y cristalería" loading="lazy">
+        <div class="txt"><h3>Montaje de mesas</h3><p>Organizamos tus mesas para bodas, cenas y celebraciones: mantelería, platos, cristalería y detalles.</p><span class="tag">Listas para recibir</span></div>
+      </article>
+      <article>
+        <img src="img/snacks.jpg" alt="Mini sándwiches para picar" loading="lazy">
+        <div class="txt"><h3>Snacks para picar</h3><p>Complementa tu celebración con opciones para picar, servidas por nuestro personal.</p><span class="tag">Consulta las opciones</span></div>
+      </article>
+      <article class="wide">
+        <img src="img/bilingue.jpg" alt="Camarera atendiendo a invitados en una terraza" loading="lazy">
+        <div class="txt">
+          <h3>Invitados internacionales, buena atención</h3>
+          <p>Si tu evento es en una villa o un hotel con invitados de fuera, te enviamos personal que atiende en español y en inglés.</p>
+          <div class="langs"><span>Español</span><span>English</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="promo">
+  <div class="wrap">
+    <div>
+      <h2>Camarero y bartender para tu evento, <em>en un solo paquete</em></h2>
+      <p class="lede">La forma más sencilla de tener tu evento atendido: una persona en la barra y otra atendiendo a tus invitados.</p>
+    </div>
+    <div class="ticket">
+      <p class="what">Camarero + Bartender</p>
+      <p class="price"><small>RD$</small>9,000</p>
+      <span class="save">15% de descuento ya aplicado</span>
+      <ul>
+        <li>Horas de servicio <b>7 horas</b></li>
+        <li>Atención <b>Hasta 25 personas</b></li>
+        <li>Personal <b>1 bartender y 1 camarero</b></li>
+      </ul>
+      <a class="btn btn-gold" data-wa="Hola Elite Events, quiero el paquete Camarero + Bartender de RD$9,000 para mi evento." href="#">Reservar este paquete</a>
+    </div>
+  </div>
+</section>
+
+<section class="real" id="equipo">
+  <div class="wrap">
+    <div class="head">
+      <h2>Nuestro equipo, en eventos reales</h2>
+      <p class="lede">Contamos con experiencia atendiendo celebraciones en villas, hoteles y salones. Personal puntual, bien presentado y atento a cada invitado.</p>
+    </div>
+    <div class="real-grid">
+      <figure><img src="img/bartender-real.jpg" alt="Bartender de Elite Events con delantal naranja preparando bebidas" loading="lazy"><figcaption><b>En la barra</b>Cócteles preparados al momento</figcaption></figure>
+      <figure><img src="img/camarero-real.jpg" alt="Camarero de Elite Events llevando tres platos" loading="lazy"><figcaption><b>En el servicio</b>Platos servidos a tiempo</figcaption></figure>
+      <figure><img src="img/mesa-azul-real.jpg" alt="Mesa larga montada con flores azules y platos azules" loading="lazy"><figcaption><b>En el montaje</b>Mesas listas antes de que lleguen</figcaption></figure>
+    </div>
+    <div class="proofs">
+      <div><h3>Experiencia en eventos</h3><p>Sabemos cómo se mueve una fiesta, una cena o un evento de empresa, y atendemos sin que tengas que estar pendiente.</p></div>
+      <div><h3>Todo tipo de celebraciones</h3><p>Cumpleaños, almuerzos familiares, bodas, cenas, fiestas de fin de año y eventos corporativos.</p></div>
+      <div><h3>Atención en dos idiomas</h3><p>Personal bilingüe para eventos con invitados internacionales.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <h2>Reservar tu evento es fácil</h2>
+      <p class="lede">Tres pasos y tu equipo queda confirmado.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Envíanos los datos</h3><p>La fecha, la ubicación y la cantidad de personas de tu evento.</p></li>
+      <li><h3>Recibe tu cotización</h3><p>Te decimos qué personal necesitas y el precio, sin compromiso.</p></li>
+      <li><h3>Confirmamos tu equipo</h3><p>Reservamos la fecha y llegamos listos para atender a tus invitados.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="quote" id="cotizar">
+  <div class="wrap">
+    <aside>
+      <h2>Cotiza tu evento</h2>
+      <p class="lede" style="margin-top:18px">Llena estos datos y se abrirá WhatsApp con tu mensaje listo para enviarnos.</p>
+      <img src="img/mesa-dorada.jpg" alt="Mesa montada con flores blancas y cristalería" loading="lazy">
+    </aside>
+    <form id="qf" novalidate>
+      <div class="f"><label for="n">Tu nombre</label><input id="n" autocomplete="name" required></div>
+      <div class="f"><label for="d">Fecha del evento</label><input id="d" type="date" required></div>
+      <div class="f"><label for="l">Ubicación</label><input id="l" placeholder="Ej. villa en Punta Cana" required></div>
+      <div class="f"><label for="p">Cantidad de personas</label><input id="p" type="number" min="1" inputmode="numeric" required></div>
+      <div class="f full"><label for="t">Tipo de evento</label>
+        <select id="t"><option>Cumpleaños</option><option>Boda</option><option>Cena o almuerzo familiar</option><option>Evento corporativo</option><option>Fiesta de fin de año</option><option>Otro</option></select></div>
+      <fieldset class="f full"><legend>Servicios que necesitas</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="s" value="Bartender" checked> Bartender</label>
+          <label><input type="checkbox" name="s" value="Camareros" checked> Camareros</label>
+          <label><input type="checkbox" name="s" value="Montaje de mesas"> Montaje de mesas</label>
+          <label><input type="checkbox" name="s" value="Snacks"> Snacks</label>
+          <label><input type="checkbox" name="s" value="Personal bilingüe"> Personal bilingüe</label>
+        </div>
+      </fieldset>
+      <div class="f full"><label for="m">Detalles (opcional)</label><textarea id="m" rows="3" placeholder="Horario, tipo de bebidas, lo que tengas en mente"></textarea></div>
+      <p class="err" id="err" role="alert"></p>
+      <div class="form-foot"><button class="btn btn-gold" type="submit">Enviar por WhatsApp</button><small>Respondemos al (809) 707-0202</small></div>
+    </form>
+  </div>
+</section>
+
+<section class="season">
+  <img src="img/navidad.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <h2>Diciembre se llena rápido</h2>
+    <p>Fiestas de empresa, cenas de Navidad y fin de año. Asegura tu bartender y tus camareros antes de que se ocupen las fechas.</p>
+    <a class="btn btn-gold" data-wa="Hola Elite Events, quiero reservar personal para un evento de diciembre." href="#">Asegurar mi fecha</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><b>Elite Events</b><small>BARTENDER &amp; WAITERS</small></a>
+        <p style="margin-top:18px;max-width:36ch">Servicio de bartenders y camareros para todo tipo de eventos en República Dominicana.</p>
+      </div>
+      <div><h4>Contacto</h4><ul>
+        <li><a data-wa="Hola Elite Events, quiero cotizar personal para mi evento." href="#">WhatsApp (809) 707-0202</a></li>
+        <li><a href="tel:+18097070202">Llamar (809) 707-0202</a></li>
+      </ul></div>
+      <div><h4>Síguenos</h4><ul>
+        <li><a href="https://www.instagram.com/eliteevents_bwrd/" target="_blank" rel="noopener">Instagram @eliteevents_bwrd</a></li>
+        <li><a href="https://web.facebook.com/profile.php?id=61595498510841" target="_blank" rel="noopener">Facebook</a></li>
+      </ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Elite Events Bartender &amp; Waiters RD</span><span>Página de muestra diseñada por <a href="https://sdmwebstudio.com" style="color:var(--gold-soft)">SDM Web Studio</a></span></div>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Hola Elite Events, quiero cotizar personal para mi evento." href="#" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+</a>
+
+<script>
+const WA='18097070202';
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+
+// Team builder: 1 bartender + 1 camarero per 25 guests (paquete RD$9,000)
+const g=document.getElementById('guests'),out=document.getElementById('gOut'),staff=document.getElementById('staff'),txt=document.getElementById('bText'),bb=document.getElementById('bBtn');
+const fig=c=>`<svg viewBox="0 0 26 36"><circle cx="13" cy="7" r="5.5" fill="${c}"/><path d="M3 35V22a10 10 0 0 1 20 0v13z" fill="${c}"/></svg>`;
+let last=0;
+function upd(){
+  const n=+g.value,k=Math.ceil(n/25);out.value=n;
+  if(k!==last){
+    let h='';for(let i=0;i<k;i++)h+=`<i style="animation-delay:${i*40}ms">${fig('#a8741a')}</i>`;
+    for(let i=0;i<k;i++)h+=`<i style="animation-delay:${(k+i)*40}ms">${fig('#16120d')}</i>`;
+    staff.innerHTML=h;last=k;
+  }
+  const s=k===1?'1 bartender y 1 camarero':`${k} bartenders y ${k} camareros`;
+  txt.innerHTML=`${s}<strong>Desde RD$${(k*9000).toLocaleString('en-US')}</strong>`;
+  bb.href=wa(`Hola Elite Events, tengo un evento de ${n} personas y me interesa un equipo de ${s}.`);bb.target='_blank';bb.rel='noopener';
+}
+g.addEventListener('input',upd);upd();
+
+// Quote form -> WhatsApp
+const f=document.getElementById('qf'),err=document.getElementById('err');
+const dt=document.getElementById('d');dt.min=new Date().toISOString().slice(0,10);
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const miss=[['n','tu nombre'],['d','la fecha'],['l','la ubicación'],['p','la cantidad de personas']].filter(([id])=>!v(id));
+  if(miss.length){err.textContent='Falta '+miss.map(m=>m[1]).join(', ')+'.';document.getElementById(miss[0][0]).focus();return}
+  err.textContent='';
+  const sv=[...f.querySelectorAll('input[name=s]:checked')].map(i=>i.value).join(', ')||'Por definir';
+  const fecha=new Date(v('d')+'T12:00').toLocaleDateString('es-DO',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  let m=`Hola Elite Events, quiero cotizar mi evento.\n\nNombre: ${v('n')}\nFecha: ${fecha}\nUbicación: ${v('l')}\nPersonas: ${v('p')}\nTipo de evento: ${v('t')}\nServicios: ${sv}`;
+  if(v('m'))m+=`\nDetalles: ${v('m')}`;
+  window.open(wa(m),'_blank','noopener');
+});
+</script>
+</body>
+</html>
