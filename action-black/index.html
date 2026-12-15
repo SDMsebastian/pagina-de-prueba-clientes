@@ -42,7 +42,8 @@ nav .btn{padding:12px 18px;font-size:12px}
 .copy{position:relative;z-index:2;padding-left:max(26px,calc((100vw - 1180px)/2 + 26px))}
 .kick{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:22px}
 .kick span{color:var(--pink)}
-h1.disp{font-size:clamp(3rem,6.6vw,6.2rem)}
+h1.disp{font-size:clamp(2.6rem,min(6.6vw,10.5vh),6.2rem)}
+@media(max-height:880px){.hint{display:none}.copy p.sub{margin:18px 0 22px}}
 .stick{padding-top:78px}
 h1 .strike{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 .copy p.sub{max-width:34ch;margin:26px 0 30px;color:var(--dim);font-size:1.08rem}
