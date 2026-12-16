@@ -12,3 +12,4 @@ Maquetas de páginas web para clientes potenciales.
 - Elite Events: https://sdmwebstudio.com/pagina-de-prueba-clientes/elite-events/
 - Action Black Churchill (página de campaña): https://sdmwebstudio.com/pagina-de-prueba-clientes/action-black/
 - Demo gimnasio animada (portafolio): https://sdmwebstudio.com/pagina-de-prueba-clientes/demo-gimnasio/
+- Demo gimnasio 3D (portafolio): https://sdmwebstudio.com/pagina-de-prueba-clientes/demo-gimnasio-3d/
