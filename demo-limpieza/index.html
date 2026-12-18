@@ -58,7 +58,7 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 #loader.done .dial{transform:scale(.6);transition:transform .5s}
 
 /* floating bottle */
-#bottle{position:fixed;left:0;top:0;width:150px;z-index:15;pointer-events:none;will-change:transform;filter:drop-shadow(0 26px 30px rgba(20,26,42,.28))}
+#bottle{position:fixed;left:0;top:0;width:150px;transition:opacity .45s;z-index:15;pointer-events:none;will-change:transform;filter:drop-shadow(0 26px 30px rgba(20,26,42,.28))}
 #bottle svg{display:block;width:100%;height:auto}
 
 /* hero */
@@ -90,8 +90,50 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 .chip .dot{width:9px;height:9px;border-radius:50%;background:#2fa36b;box-shadow:0 0 0 4px rgba(47,163,107,.18)}
 .bottle-home{position:absolute;left:52%;top:20%;width:1px;height:1px}
 
+/* world */
+.world{position:relative;height:var(--world-len,640vh)}
+.wstick{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+#wgl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wstick::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(244,241,234,.92) 0,rgba(244,241,234,.55) 30%,rgba(244,241,234,0) 52%)}
+.wcopy{position:absolute;z-index:2;top:0;bottom:0;left:max(28px,calc((100vw - 1200px)/2 + 28px));width:min(470px,40vw);display:grid;align-items:center;pointer-events:none}
+.wc{grid-area:1/1;opacity:0;pointer-events:auto;will-change:opacity,transform}
+.wc:first-child{opacity:1}
+.wc h1{font-size:clamp(2.7rem,5.2vw,4.6rem)}
+.wc h2{font-size:clamp(2.2rem,3.8vw,3.4rem)}
+.wc p{margin:18px 0 22px;color:var(--mute);font-size:17px;max-width:40ch}
+.wc .cta{margin-top:4px}
+.wtags{display:flex;flex-wrap:wrap;gap:8px}
+.wtags span{font-size:13px;font-weight:500;background:var(--white);border-radius:999px;padding:6px 12px;box-shadow:0 1px 0 var(--line)}
+.wtags span:first-child{background:var(--sun)}
+.rail{position:absolute;z-index:3;right:26px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+.rail button{display:flex;align-items:center;justify-content:flex-end;gap:10px;border:0;background:none;cursor:pointer;font-size:13px;color:var(--mute);padding:4px 0}
+.rail button span{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s}
+.rail button i{width:10px;height:10px;border-radius:50%;background:rgba(20,26,42,.2);transition:background .25s,transform .25s}
+.rail button:hover span,.rail button[aria-current=step] span{opacity:1;transform:none}
+.rail button[aria-current=step]{color:var(--ink);font-weight:600}
+.rail button[aria-current=step] i{background:var(--sun);transform:scale(1.4);box-shadow:0 0 0 3px rgba(20,26,42,.12)}
+.whint{position:absolute;z-index:3;left:50%;bottom:26px;transform:translateX(-50%);font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.whint i{width:22px;height:34px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--mute);position:relative}
+.whint i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--ink);animation:wh 1.6s infinite}
+@keyframes wh{0%{transform:translateY(0);opacity:1}80%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+.hero{display:none}
+.noworld .world{display:none}
+.noworld .hero{display:block}
+.noworld .stats{margin-top:70px}
+@media(max-width:900px){
+  .wstick::before{background:linear-gradient(0deg,rgba(244,241,234,.95) 0,rgba(244,241,234,.7) 34%,rgba(244,241,234,0) 55%)}
+  .wcopy{left:20px;right:20px;width:auto;top:auto;bottom:calc(20px + env(safe-area-inset-bottom));align-items:end}
+  .wc h1{font-size:clamp(2.1rem,9vw,3rem)}
+  .wc h2{font-size:clamp(1.8rem,7.4vw,2.4rem)}
+  .wc p{font-size:15.5px;margin:12px 0 14px}
+  .rail{right:auto;left:50%;top:84px;transform:translateX(-50%);flex-direction:row;gap:4px}
+  .rail button{padding:6px}
+  .rail button span{display:none}
+  .whint{display:none}
+}
+
 /* stats */
-.stats{background:var(--ink);color:var(--white);margin-top:70px}
+.stats{background:var(--ink);color:var(--white)}
 .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .stat{padding:34px 24px 34px 0;border-right:1px solid rgba(255,255,255,.1)}
 .stat:last-child{border:0}
@@ -305,6 +347,30 @@ details p{padding:0 50px 22px 0;color:var(--mute)}
 
 <main id="top">
 
+<section class="world" id="world" aria-label="Recorrido por nuestros servicios">
+  <div class="wstick">
+    <canvas id="wgl" aria-hidden="true"></canvas>
+    <div class="wcopy">
+      <div class="wc">
+        <span class="tag">Limpieza de casas, mudanzas y oficinas en Santo Domingo</span>
+        <h1>Limpieza de casa y mudanza, <span class="mark">cotizada en 30</span> <span class="mark">segundos.</span></h1>
+        <p>Eliges el tamaño de tu casa, lo que necesitas y el día. Ves el precio final al momento, sin visitas previas.</p>
+        <div class="cta"><a class="btn" href="#cotizar">Ver mi precio</a><a class="btn ghost" data-wa="Hola, quiero agendar una limpieza." href="#">Escribir por WhatsApp</a></div>
+      </div>
+      <div class="wc"><span class="tag">Casas y apartamentos</span><h2>Tu casa, como el primer día.</h2><p>Sala, habitaciones y pisos, rincón por rincón. El equipo llega con sus productos y su aspiradora.</p><div class="wtags"><span>Regular desde RD$2,900</span><span>Profunda</span><span>Semanal −15%</span></div></div>
+      <div class="wc"><span class="tag">Cocinas</span><h2>Sin grasa en la estufa ni en el extractor.</h2><p>Desengrasamos estufa, horno y gabinetes. Si lo pides, también dejamos la nevera limpia por dentro.</p><div class="wtags"><span>Horno +RD$900</span><span>Nevera +RD$700</span></div></div>
+      <div class="wc"><span class="tag">Baños</span><h2>Sin sarro en la ducha ni en las llaves.</h2><p>Desinfectamos inodoro, lavamanos y bañera, y quitamos el sarro de cristales y juntas.</p><div class="wtags"><span>Productos biodegradables</span><span>Juntas y cristales</span></div></div>
+      <div class="wc"><span class="tag">Mudanzas</span><h2>Entregas el apartamento y recuperas tu depósito.</h2><p>Seguimos la lista que revisa el dueño al recibir. Si reclama algo en 72 horas, volvemos gratis.</p><div class="wtags"><span>Desde RD$5,900</span><span>Garantía 72 h</span></div></div>
+      <div class="wc"><span class="tag">Oficinas y locales</span><h2>Tu equipo llega a una oficina lista.</h2><p>Limpiamos de noche o temprano, con supervisor asignado y reporte de cada visita.</p><div class="wtags"><span>Plan mensual</span><span>Sin permanencia</span></div></div>
+      <div class="wc"><span class="tag">Lustra</span><h2>Tu precio está a 30 segundos.</h2><p>Elige tu casa y lo que necesitas, y mira el total antes de reservar.</p><div class="cta"><a class="btn sun" href="#cotizar">Ver mi precio</a><a class="btn ghost" data-wa="Hola, quiero información sobre sus servicios de limpieza." href="#">WhatsApp</a></div></div>
+    </div>
+    <nav class="rail" aria-label="Escenas del recorrido">
+      <button><span>Casa</span><i></i></button><button><span>Cocina</span><i></i></button><button><span>Baño</span><i></i></button><button><span>Mudanza</span><i></i></button><button><span>Oficina</span><i></i></button><button><span>Tu precio</span><i></i></button>
+    </nav>
+    <div class="whint"><i></i>Desliza para recorrer</div>
+  </div>
+</section>
+
 <section class="hero" data-b="hero"><div class="wrap">
   <div>
     <span class="tag rv">Limpieza de casas y apartamentos en Santo Domingo</span>
@@ -323,13 +389,13 @@ details p{padding:0 50px 22px 0;color:var(--mute)}
     <div class="chip a"><div><small>Limpieza regular desde</small><br><b>RD$2,900</b></div></div>
   </div>
 </div>
-<div class="stats"><div class="wrap">
+</section>
+<div class="stats" data-b="stats"><div class="wrap">
   <div class="stat"><div class="n" data-count="2340">0</div><p>casas limpiadas</p></div>
   <div class="stat"><div class="n" data-count="97" data-suf="%">0</div><p>clientes que vuelven a reservar</p></div>
   <div class="stat"><div class="n" data-count="14">0</div><p>equipos en la calle cada día</p></div>
   <div class="stat"><div class="n" data-count="30" data-suf=" s">0</div><p>para saber tu precio</p></div>
 </div></div>
-</section>
 
 <section id="cotizar" data-b="calc"><div class="wrap">
   <div class="calc-head">
@@ -514,6 +580,7 @@ const bottle=document.getElementById('bottle'),home=document.getElementById('hom
 // per-section pose: x,y as fraction of viewport, rotation, scale
 const poses={
   hero:{x:.80,y:.26,r:-10,s:1.55},
+  stats:{x:.955,y:.22,r:8,s:.64},
   calc:{x:.955,y:.22,r:8,s:.64},
   inc:{x:.955,y:.44,r:-4,s:.58},
   move:{x:.06,y:.30,r:-18,s:.66},
@@ -524,7 +591,7 @@ const poses={
 const mob=()=>innerWidth<640;
 let marks=[];
 function measure(){
-  marks=[...document.querySelectorAll('[data-b]')].map(el=>({k:el.dataset.b,top:el.getBoundingClientRect().top+scrollY}));
+  marks=[...document.querySelectorAll('[data-b]')].filter(el=>el.offsetParent!==null).map(el=>({k:el.dataset.b,top:el.getBoundingClientRect().top+scrollY}));
 }
 function pose(k){
   const p={...poses[k]};
@@ -537,6 +604,9 @@ function pose(k){
 }
 function placeBottle(){
   const y=scrollY,vh=innerHeight;
+  if(!marks.length)return;
+  const wEl=document.getElementById('world');const inWorld=!document.body.classList.contains('noworld')&&wEl.getBoundingClientRect().bottom>vh*.55;
+  bottle.style.opacity=inWorld?0:1;
   const ref=y+vh*.45;
   let i=0;while(i<marks.length-1&&marks[i+1].top<=ref)i++;
   const a=marks[i],b=marks[i+1]||a;
@@ -639,6 +709,13 @@ function bizCalc(){
 }
 bizCalc();
 })();
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="world.js?v=3"></script>
+<script>
+// fallback to the flat hero if WebGL or the module can't start
+setTimeout(()=>{if(!document.body.classList.contains('world-on')){document.body.classList.add('noworld');dispatchEvent(new Event('resize'))}},7000);
+addEventListener('world:fail',()=>dispatchEvent(new Event('resize')));
 </script>
 </body>
 </html>
