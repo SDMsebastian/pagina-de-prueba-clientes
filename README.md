@@ -14,3 +14,4 @@ Maquetas de páginas web para clientes potenciales.
 - Demo gimnasio animada (portafolio): https://sdmwebstudio.com/pagina-de-prueba-clientes/demo-gimnasio/
 - Demo gimnasio 3D (portafolio): https://sdmwebstudio.com/pagina-de-prueba-clientes/demo-gimnasio-3d/
 - Demo limpieza animada (portafolio): https://sdmwebstudio.com/pagina-de-prueba-clientes/demo-limpieza/
+- Aura Cleaning 3D (propuesta): https://sdmwebstudio.com/pagina-de-prueba-clientes/aura-cleaning-3d/
