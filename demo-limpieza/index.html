@@ -493,7 +493,7 @@ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 /* ---------- loader: counter + radial sweep ---------- */
 const loader=document.getElementById('loader'),ring=document.getElementById('ring'),pct=document.getElementById('pct'),veil=loader.querySelector('.veil');
 document.body.style.overflow='hidden';
-const finish=()=>{document.body.style.overflow='';document.body.classList.add('ready');loader.classList.add('done');setTimeout(()=>loader.remove(),700)};
+let fin=false;const finish=()=>{if(fin)return;fin=true;document.body.style.overflow='';document.body.classList.add('ready');loader.classList.add('done');setTimeout(()=>loader.remove(),700)};
 if(reduce){finish()}else{
   const t0=performance.now(),D=1900;
   (function step(now){
@@ -503,6 +503,7 @@ if(reduce){finish()}else{
     veil.style.setProperty('--a',(e*360)+'deg');
     p<1?requestAnimationFrame(step):setTimeout(finish,180);
   })(t0);
+  setTimeout(finish,2800); // safety if the tab is in background
 }
 
 /* ---------- header border ---------- */
