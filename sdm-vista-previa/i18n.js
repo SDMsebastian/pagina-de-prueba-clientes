@@ -204,6 +204,9 @@
     // Portada y pie (nuevo diseño)
     'Hacemos que tu negocio destaque en Internet.': 'We make your business stand out online.',
     'Hablemos de tu negocio': 'Let’s talk about your business',
+    'Cambiar a tema oscuro': 'Switch to dark theme', 'Cambiar a tema claro': 'Switch to light theme',
+    'Proyectos anteriores': 'Previous projects', 'Más proyectos': 'More projects',
+    'Proyectos, desliza hacia los lados': 'Projects, swipe sideways',
     // Atributos
     'Abrir menú': 'Open menu', 'Tu nombre': 'Your name', 'Nombre de tu negocio': 'Your business name',
     'Cuéntanos qué necesitas para tu página web': 'Tell us what you need for your website',

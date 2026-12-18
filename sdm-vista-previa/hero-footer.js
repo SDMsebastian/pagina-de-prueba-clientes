@@ -46,3 +46,69 @@
     io.observe(big);
   } else if (big) big.classList.add('in');
 })();
+
+/* tema claro / oscuro */
+(function () {
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  function label() {
+    if (!btn) return;
+    var dark = root.getAttribute('data-theme') === 'dark';
+    var es = dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+    var en = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    var t = (document.documentElement.lang === 'en') ? en : es;
+    btn.setAttribute('aria-label', t); btn.setAttribute('title', t);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#09090B' : '#F6F6F3');
+  }
+  if (btn) btn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if (dark) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'dark');
+    try { localStorage.setItem('sdm-theme', dark ? 'light' : 'dark'); } catch (e) {}
+    label();
+  });
+  label();
+  new MutationObserver(function () { setTimeout(label, 0); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.lang-switch')) setTimeout(label, 30); });
+})();
+
+/* galería del portafolio: flechas, barra de avance y arrastre con el mouse */
+(function () {
+  var g = document.getElementById('portfolioGrid');
+  if (!g) return;
+  var prev = document.getElementById('pPrev'), next = document.getElementById('pNext'), prog = document.getElementById('pProg');
+  function step() { var c = g.querySelector('.p-card'); return c ? c.getBoundingClientRect().width + 22 : 300; }
+  function update() {
+    var max = g.scrollWidth - g.clientWidth;
+    var vis = g.scrollWidth ? g.clientWidth / g.scrollWidth : 1;
+    if (prog) { prog.style.width = Math.max(8, vis * 100) + '%'; prog.style.marginLeft = (max > 0 ? (g.scrollLeft / g.scrollWidth) * 100 : 0) + '%'; }
+    if (prev) prev.disabled = g.scrollLeft <= 2;
+    if (next) next.disabled = g.scrollLeft >= max - 2;
+    g.classList.toggle('at-end', g.scrollLeft >= max - 2);
+  }
+  if (prev) prev.addEventListener('click', function () { g.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  if (next) next.addEventListener('click', function () { g.scrollBy({ left: step(), behavior: 'smooth' }); });
+  g.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  g.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { g.scrollBy({ left: step(), behavior: 'smooth' }); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { g.scrollBy({ left: -step(), behavior: 'smooth' }); e.preventDefault(); }
+  });
+  // drag with the mouse (touch already swipes natively)
+  var down = false, sx = 0, sl = 0, moved = false;
+  g.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = g.scrollLeft; });
+  addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var dx = e.clientX - sx;
+    if (!moved && Math.abs(dx) > 6) { moved = true; g.classList.add('dragging'); }
+    if (moved) g.scrollLeft = sl - dx;
+  });
+  addEventListener('pointerup', function () {
+    if (!down) return; down = false;
+    if (moved) {
+      g.classList.remove('dragging');
+      var s = step(); g.scrollTo({ left: Math.round(g.scrollLeft / s) * s, behavior: 'smooth' });
+    }
+  });
+  new MutationObserver(update).observe(g, { childList: true });
+  update();
+})();
